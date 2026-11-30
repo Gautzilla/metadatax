@@ -121,16 +121,21 @@ class EquipmentModelForm(forms.ModelForm):
             data = self.cleaned_data.get(field)
             if isinstance(data, QuerySet) and not data.exists():
                 continue
-                should_exists = True
-                models_fields[field] = self.cleaned_data.get(field)
+            should_exists = True
+            models_fields[field] = self.cleaned_data.get(field)
 
-        rel: QuerySet[EquipmentModelSpecification] = self.instance.specification_relations.filter(
-            specification_type__model=model.__name__.lower())
-        spec = rel.first() if rel.exists() else None
-        other_rels = EquipmentModelSpecification.objects.filter(
-            specification_type__model=model.__name__.lower(),
-            specification_id=spec.id if spec else None
-        ).filter(~Q(model_id=self.instance.id))
+        if self.instance.pk:
+            rel: QuerySet[EquipmentModelSpecification] = self.instance.specification_relations.filter(
+                specification_type__model=model.__name__.lower())
+            spec = rel.first() if rel.exists() else None
+            other_rels = EquipmentModelSpecification.objects.filter(
+                specification_type__model=model.__name__.lower(),
+                specification_id=spec.id if spec else None
+            ).filter(~Q(model_id=self.instance.id))
+        else:
+            rel = EquipmentModelSpecification.objects.none()
+            spec = None
+            other_rels = EquipmentModelSpecification.objects.none()
 
         def create():
             if model == AcousticDetectorSpecification:
