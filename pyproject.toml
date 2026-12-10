@@ -3,7 +3,7 @@ name = "metadatax"
 version = "1.0.8"
 description = "PAM acquisition metadata"
 authors = [{ name = "Your Name", email = "you@example.com" }]
-requires-python = ">=3.12,<3.14"
+requires-python = ">=3.12"
 readme = "README.md"
     license = "MIT"
 classifiers = [
@@ -12,28 +12,28 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-    "Django>=5.2,<5.3",
-    "djangorestframework>=3.16,<4",
+    "Django>=5.2",
+    "djangorestframework>=3.16",
     "django-filter>=2",
-    "python-dotenv>=1.0.1,<2",
-    "psycopg2-binary>=2.9.10,<3",
-    "django-model-prefix>=1.1.0,<2",
-    "graphene-django>=3.2.3,<4",
+    "python-dotenv>=1.0.1",
+    "psycopg2-binary>=2.9.10",
+    "django-model-prefix>=1.1.0",
+    "graphene-django>=3.2.3",
     "graphene-django-pagination",
-    "django-admin-multiple-choice-list-filter>=0.1.1,<0.2",
-    "django-better-admin-arrayfield>=1.4.2,<2",
-    "django-durationwidget>=1.0.5,<2",
-    "graphene-django-optimizer>=0.10.0,<0.11",
-    "django-sidekit>=1.1.1,<2",
+    "django-admin-multiple-choice-list-filter>=0.1.1",
+    "django-better-admin-arrayfield>=1.4.2",
+    "django-durationwidget>=1.0.5",
+    "graphene-django-optimizer>=0.10.0",
+    "django-sidekit>=1.1.1",
 ]
 
 [dependency-groups]
 dev = [
-    "drf-yasg>=1.21.7,<2",
-    "drf-spectacular>=0.27.2,<0.28",
-    "black>=22.10.0,<23",
+    "drf-yasg>=1.21.7",
+    "drf-spectacular>=0.27.2",
+    "black>=22.10.0",
 ]
-prod = ["gunicorn>=23.0,<24"]
+prod = ["gunicorn>=23.0"]
 
 [tool.uv]
 default-groups = "all"
@@ -45,5 +45,5 @@ graphene-django-pagination = { url = "https://github.com/instruct-br/graphene-dj
 module-root = ""
 
 [build-system]
-requires = ["uv_build>=0.10.1,<0.11.0"]
+requires = ["uv_build>=0.10.1"]
 build-backend = "uv_build"
