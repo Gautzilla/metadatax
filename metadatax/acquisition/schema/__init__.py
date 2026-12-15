@@ -1,5 +1,4 @@
 from .enums import FinancingEnum
-from .mutations import AcquisitionMutation
 from .nodes import (
     CampaignNode,
     ChannelConfigurationNode,
@@ -10,6 +9,7 @@ from .nodes import (
     SiteNode,
 )
 from .queries import AcquisitionQuery
+from .mutations import AcquisitionMutation
 
 __all__ = [
     "AcquisitionMutation",

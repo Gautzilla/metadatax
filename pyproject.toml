@@ -49,3 +49,9 @@ module-root = ""
 [build-system]
 requires = ["uv_build>=0.10.1"]
 build-backend = "uv_build"
+
+[tool.ruff]
+lint.select = ["ALL"]
+
+[tool.ruff.lint.extend-per-file-ignores]
+"metadatax/*/schema/__init__.py" = ["I001"]

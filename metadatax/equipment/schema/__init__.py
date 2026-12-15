@@ -1,5 +1,4 @@
 from .enums import HydrophoneDirectivityEnum
-from .mutations import EquipmentMutation
 from .nodes import (
     EquipmentModelNode,
     EquipmentNode,
@@ -9,6 +8,7 @@ from .nodes import (
     PlatformTypeNode,
 )
 from .queries import EquipmentQuery
+from .mutations import EquipmentMutation
 
 __all__ = [
     "EquipmentModelNode",

@@ -1,5 +1,4 @@
 from .enums import AccessibilityEnum, ContactTypeEnum, RoleEnum
-from .mutations import CommonMutation
 from .nodes import (
     ContactRelationNode,
     InstitutionNode,
@@ -8,6 +7,7 @@ from .nodes import (
     TeamNode,
 )
 from .queries import CommonQuery
+from .mutations import CommonMutation
 
 __all__ = [
     "AccessibilityEnum",

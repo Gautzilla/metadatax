@@ -1,4 +1,3 @@
-from .mutations import DataMutation
 from .nodes import (
     AudioFileNode,
     DetectionFileNode,
@@ -6,6 +5,7 @@ from .nodes import (
     VisualObservationNode,
 )
 from .queries import DataQuery
+from .mutations import DataMutation
 from .unions import FileUnion, FileUnionConnection
 
 __all__ = [
