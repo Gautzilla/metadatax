@@ -1,4 +1,5 @@
 """Meta_auth related views"""
+
 from django.contrib.auth import login
 from django.shortcuts import redirect, render
 from rest_framework import viewsets

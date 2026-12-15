@@ -1,17 +1,21 @@
+import graphene
 from django import forms
 from django.db import transaction
-import graphene
 from graphene_django.types import ErrorType
 
-from metadatax.common.models import Person
 from metadatax.common.forms import PersonInstitutionRelationForm
+from metadatax.common.models import Person
+
 from ..nodes import PersonNode
 
 
 class PersonForm(forms.ModelForm):
     class Meta:
         model = Person
-        exclude = ('teams', 'institutions',)
+        exclude = (
+            "teams",
+            "institutions",
+        )
 
 
 class PersonInstitutionRelationInput(graphene.InputObjectType):
@@ -62,15 +66,22 @@ class CreatePerson(graphene.Mutation):
         person = form.save()
         errors = []
 
-        for index in range(0, len(relations_data)):
-            relation_form = PersonInstitutionRelationForm(data={
-                "person": person,
-                "institution": relations_data[index]["institution"],
-                **relations_data[index]
-            })
+        for index in range(len(relations_data)):
+            relation_form = PersonInstitutionRelationForm(
+                data={
+                    "person": person,
+                    "institution": relations_data[index]["institution"],
+                    **relations_data[index],
+                }
+            )
             if not relation_form.is_valid():
                 for field, messages in relation_form.errors.items():
-                    errors.append(ErrorType(field=f"institution_relations-{index}-{field}", messages=messages))
+                    errors.append(
+                        ErrorType(
+                            field=f"institution_relations-{index}-{field}",
+                            messages=messages,
+                        )
+                    )
                 relation_form.save()
 
         return cls(person=person, errors=[])

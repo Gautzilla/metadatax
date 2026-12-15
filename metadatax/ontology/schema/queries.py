@@ -1,8 +1,8 @@
+from django_sidekit.schema.fields import ByIdField
 from graphene import ObjectType
 from graphene_django_pagination import DjangoPaginationConnectionField
-from django_sidekit.schema.fields import ByIdField
 
-from .nodes import *
+from .nodes import BehaviorNode, LabelNode, SoundNode, SourceNode
 
 
 class OntologyQuery(ObjectType):

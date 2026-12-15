@@ -3,7 +3,9 @@
 import graphene
 from django_sidekit.schema.types import ExtendedNode
 
-from metadatax.acquisition.models.channel_configuration_specifications import ChannelConfigurationDetectorSpecification
+from metadatax.acquisition.models.channel_configuration_specifications import (
+    ChannelConfigurationDetectorSpecification,
+)
 from metadatax.data.schema import FileFormatNode
 from metadatax.ontology.schema import LabelNode
 

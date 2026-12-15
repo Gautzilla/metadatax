@@ -4,22 +4,19 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-    dependencies = [
-        ('ontology', '0004_clean'),
-        ('metadatax', '0027_reset_indexes')
-    ]
+    dependencies = [("ontology", "0004_clean"), ("metadatax", "0027_reset_indexes")]
 
     operations = [
         migrations.AlterModelTable(
-            name='label',
-            table='mx_ontology_label',
+            name="label",
+            table="mx_ontology_label",
         ),
         migrations.AlterModelTable(
-            name='sound',
-            table='mx_ontology_sound',
+            name="sound",
+            table="mx_ontology_sound",
         ),
         migrations.AlterModelTable(
-            name='source',
-            table='mx_ontology_source',
+            name="source",
+            table="mx_ontology_source",
         ),
     ]

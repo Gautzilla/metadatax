@@ -1,6 +1,7 @@
 import graphene
 import graphene_django_optimizer
 from django_sidekit.schema.types import ExtendedNode
+
 from metadatax.common.models import Person
 
 from .person_institution_relation import PersonInstitutionRelationNode

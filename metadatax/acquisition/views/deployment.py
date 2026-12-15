@@ -1,5 +1,6 @@
 """Acquisition models for metadata app"""
-from rest_framework import viewsets, mixins
+
+from rest_framework import mixins, viewsets
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 
 from metadatax.acquisition.models import Deployment

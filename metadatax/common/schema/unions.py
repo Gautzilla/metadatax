@@ -1,10 +1,10 @@
 import graphene.types
 from graphene import relay
 
-from metadatax.common.models import Person, Team, Institution
+from metadatax.common.models import Institution, Person, Team
 from metadatax.common.schema.nodes.institution import InstitutionNode
-from metadatax.common.schema.nodes.team import TeamNode
 from metadatax.common.schema.nodes.person import PersonNode
+from metadatax.common.schema.nodes.team import TeamNode
 
 
 class ContactUnion(graphene.types.Union):

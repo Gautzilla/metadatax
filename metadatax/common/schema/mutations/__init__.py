@@ -1,9 +1,9 @@
 from graphene import ObjectType
 
-from .institution import InstitutionMutation
-from .team import TeamMutation
-from .person import CreatePerson
 from .contact import ContactMutation
+from .institution import InstitutionMutation
+from .person import CreatePerson
+from .team import TeamMutation
 
 
 class CommonMutation(ObjectType):

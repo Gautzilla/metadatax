@@ -10,7 +10,6 @@ import metadatax.utils.custom_fields.duration
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("equipment", "0002_maintenance_maintainer_institution"),
     ]

@@ -1,9 +1,10 @@
-from django import forms
 import graphene
+from django import forms
 from graphene import Field
 from graphene_django.forms.mutation import DjangoModelFormMutation
 
 from metadatax.data.models import VisualObservation
+
 from ..nodes import VisualObservationNode
 
 
@@ -29,10 +30,10 @@ class VisualObservationInput(graphene.InputObjectType):
 class VisualObservationForm(forms.ModelForm):
     class Meta:
         model = VisualObservation
-        fields = '__all__'
+        fields = "__all__"
         widgets = {
-            'start_datetime': forms.TextInput(),
-            'end_datetime': forms.TextInput(),
+            "start_datetime": forms.TextInput(),
+            "end_datetime": forms.TextInput(),
         }
 
 

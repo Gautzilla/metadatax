@@ -6,6 +6,7 @@ from django.db import models
 from metadatax.data.models import File
 from metadatax.equipment.models import Equipment
 from metadatax.utils import custom_fields
+
 from .channel_configuration_specifications import (
     ChannelConfigurationDetectorSpecification,
     ChannelConfigurationRecorderSpecification,
@@ -31,10 +32,7 @@ class ChannelConfiguration(models.Model):
         related_name="channel_configurations",
     )
 
-    is_lost = models.BooleanField(
-        default=False,
-        help_text="If the equipment is lost."
-    )
+    is_lost = models.BooleanField(default=False, help_text="If the equipment is lost.")
 
     recorder_specification = models.OneToOneField(
         ChannelConfigurationRecorderSpecification,

@@ -7,7 +7,6 @@ import metadatax.utils.custom_fields.date
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("bibliography", "0004_update_bibliography_conference_information_constraint"),
     ]

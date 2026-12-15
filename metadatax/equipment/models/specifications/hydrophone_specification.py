@@ -49,18 +49,19 @@ class HydrophoneSpecification(models.Model):
             info.append(f"({', '.join(optional_info)})")
         return ", ".join(info)
 
-
     def __eq__(self, other: "HydrophoneSpecification") -> bool:
-        return (self.directivity == other.directivity and
-                self.operating_min_temperature == other.operating_min_temperature and
-                self.operating_max_temperature == other.operating_max_temperature and
-                self.min_bandwidth == other.min_bandwidth and
-                self.max_bandwidth == other.max_bandwidth and
-                self.min_dynamic_range == other.min_dynamic_range and
-                self.max_dynamic_range == other.max_dynamic_range and
-                self.min_operating_depth == other.min_operating_depth and
-                self.max_operating_depth == other.max_operating_depth and
-                self.noise_floor == other.noise_floor)
+        return (
+            self.directivity == other.directivity
+            and self.operating_min_temperature == other.operating_min_temperature
+            and self.operating_max_temperature == other.operating_max_temperature
+            and self.min_bandwidth == other.min_bandwidth
+            and self.max_bandwidth == other.max_bandwidth
+            and self.min_dynamic_range == other.min_dynamic_range
+            and self.max_dynamic_range == other.max_dynamic_range
+            and self.min_operating_depth == other.min_operating_depth
+            and self.max_operating_depth == other.max_operating_depth
+            and self.noise_floor == other.noise_floor
+        )
 
     directivity = models.TextField(
         choices=HydrophoneDirectivity.choices,
@@ -82,25 +83,25 @@ class HydrophoneSpecification(models.Model):
         null=True,
         blank=True,
         help_text="Lower limiting frequency (in Hz) for a more or less flat response of the hydrophone, "
-                  "pre-amplification included if applicable.",
+        "pre-amplification included if applicable.",
     )
     max_bandwidth = models.FloatField(
         null=True,
         blank=True,
         help_text="Upper limiting frequency (in Hz) within a more or less flat response of the hydrophone, "
-                  "pre-amplification included if applicable.",
+        "pre-amplification included if applicable.",
     )
     min_dynamic_range = models.FloatField(
         null=True,
         blank=True,
         help_text="Lowest level which the hydrophone can handle (dB SPL RMS or peak), "
-                  "pre-amplification included if applicable.",
+        "pre-amplification included if applicable.",
     )
     max_dynamic_range = models.FloatField(
         null=True,
         blank=True,
         help_text="Highest level which the hydrophone can handle (dB SPL RMS or peak), "
-                  "pre-amplification included if applicable.",
+        "pre-amplification included if applicable.",
     )
     min_operating_depth = models.FloatField(
         null=True,
@@ -118,7 +119,7 @@ class HydrophoneSpecification(models.Model):
         null=True,
         blank=True,
         help_text="Self noise of the hydrophone (dB re 1µPa^2/Hz), pre-amplification included if applicable.<br>"
-                  "Average on bandwidth or a fix frequency (generally @5kHz for example). "
-                  "Possibility to 'below sea-state zero' (equivalent to around 30dB @5kHz) could be nice "
-                  "because it is often described like that.",
+        "Average on bandwidth or a fix frequency (generally @5kHz for example). "
+        "Possibility to 'below sea-state zero' (equivalent to around 30dB @5kHz) could be nice "
+        "because it is often described like that.",
     )

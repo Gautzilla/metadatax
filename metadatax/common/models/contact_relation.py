@@ -24,7 +24,7 @@ class ContactRelation(models.Model):
                 "person",
                 "team",
                 "institution",
-            ]
+            ],
         },
     )
     contact_id = models.PositiveBigIntegerField()

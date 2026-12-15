@@ -5,7 +5,7 @@ class Institution(models.Model):
     """Scientist institution model"""
 
     class Meta:
-        db_table = 'mx_common_institution'
+        db_table = "mx_common_institution"
         unique_together = ("name", "city", "country")
         ordering = ("name",)
 

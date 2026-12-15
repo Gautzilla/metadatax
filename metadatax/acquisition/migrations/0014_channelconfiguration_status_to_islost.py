@@ -15,14 +15,16 @@ def reverse_migration(apps, _):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ('acquisition', '0013_auto_20260210_1449'),
+        ("acquisition", "0013_auto_20260210_1449"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='channelconfiguration',
-            name='is_lost',
-            field=models.BooleanField(default=False, help_text='If the equipment is lost.'),
+            model_name="channelconfiguration",
+            name="is_lost",
+            field=models.BooleanField(
+                default=False, help_text="If the equipment is lost."
+            ),
         ),
         migrations.RunPython(migrate, reverse_migration),
     ]

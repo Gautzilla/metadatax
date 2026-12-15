@@ -5,16 +5,21 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('common', '0008_refacto_common'),
-        ('equipment', '0004_add_model_object'),
+        ("common", "0008_refacto_common"),
+        ("equipment", "0004_add_model_object"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='maintenance',
-            name='maintainer',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, related_name='performed_maintenances', to='common.person'),
+            model_name="maintenance",
+            name="maintainer",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="performed_maintenances",
+                to="common.person",
+            ),
         ),
     ]

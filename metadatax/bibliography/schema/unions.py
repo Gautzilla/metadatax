@@ -1,13 +1,17 @@
 import graphene
 from graphene import relay
 
-from metadatax.bibliography.models import Bibliography, Article, Poster, Software, Conference
-from .nodes import ArticleNode, SoftwareNode, ConferenceNode, PosterNode
+from metadatax.bibliography.models import (
+    Article,
+    Bibliography,
+    Conference,
+    Poster,
+    Software,
+)
 
-__all__ = [
-    'BibliographyUnion',
-    'BibliographyUnionConnection'
-]
+from .nodes import ArticleNode, ConferenceNode, PosterNode, SoftwareNode
+
+__all__ = ["BibliographyUnion", "BibliographyUnionConnection"]
 
 
 class BibliographyUnion(graphene.types.Union):

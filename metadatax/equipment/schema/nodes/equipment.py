@@ -1,14 +1,21 @@
+import graphene_django_optimizer
 from django.contrib.contenttypes.models import ContentType
-from django.db.models import QuerySet, Exists, OuterRef
+from django.db.models import Exists, OuterRef, QuerySet
+from django_filters import BooleanFilter
 from django_sidekit.filters import ExtendedFilterSet
 from django_sidekit.schema.types import ExtendedNode
-from django_filters import BooleanFilter
 from graphene import String
-import graphene_django_optimizer
 
 from metadatax.common.schema.unions import ContactUnion
-from metadatax.equipment.models import Equipment, EquipmentModelSpecification, StorageSpecification, \
-    RecorderSpecification, HydrophoneSpecification, AcousticDetectorSpecification
+from metadatax.equipment.models import (
+    AcousticDetectorSpecification,
+    Equipment,
+    EquipmentModelSpecification,
+    HydrophoneSpecification,
+    RecorderSpecification,
+    StorageSpecification,
+)
+
 from .equipment_model import EquipmentModelNode
 
 
@@ -32,7 +39,9 @@ class EquipmentFilterSet(ExtendedFilterSet):
         return queryset.filter(
             Exists(
                 EquipmentModelSpecification.objects.filter(
-                    specification_type=ContentType.objects.get_for_model(StorageSpecification),
+                    specification_type=ContentType.objects.get_for_model(
+                        StorageSpecification
+                    ),
                     model_id=OuterRef("model_id"),
                 )
             )
@@ -42,7 +51,9 @@ class EquipmentFilterSet(ExtendedFilterSet):
         return queryset.filter(
             Exists(
                 EquipmentModelSpecification.objects.filter(
-                    specification_type=ContentType.objects.get_for_model(RecorderSpecification),
+                    specification_type=ContentType.objects.get_for_model(
+                        RecorderSpecification
+                    ),
                     model_id=OuterRef("model_id"),
                 )
             )
@@ -52,7 +63,9 @@ class EquipmentFilterSet(ExtendedFilterSet):
         return queryset.filter(
             Exists(
                 EquipmentModelSpecification.objects.filter(
-                    specification_type=ContentType.objects.get_for_model(HydrophoneSpecification),
+                    specification_type=ContentType.objects.get_for_model(
+                        HydrophoneSpecification
+                    ),
                     model_id=OuterRef("model_id"),
                 )
             )
@@ -62,7 +75,9 @@ class EquipmentFilterSet(ExtendedFilterSet):
         return queryset.filter(
             Exists(
                 EquipmentModelSpecification.objects.filter(
-                    specification_type=ContentType.objects.get_for_model(AcousticDetectorSpecification),
+                    specification_type=ContentType.objects.get_for_model(
+                        AcousticDetectorSpecification
+                    ),
                     model_id=OuterRef("model_id"),
                 )
             )

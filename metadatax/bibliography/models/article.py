@@ -5,7 +5,6 @@ from .bibliography import Bibliography
 
 
 class ArticleManager(models.Manager):
-
     def get_queryset(self):
         return super().get_queryset().filter(type=BibliographyType.ARTICLE)
 
@@ -31,4 +30,4 @@ class Article(Bibliography):
             info.append(str(self.issue_nb))
         if self.article_nb:
             info.append(str(self.article_nb))
-        return f"{super().__str__()}, {", ".join(info)}"
+        return f"{super().__str__()}, {', '.join(info)}"

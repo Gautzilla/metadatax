@@ -4,11 +4,9 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('equipment', '0005_alter_equipmentmodelspecification_specification_type'),
-        ('equipment', '0012_help_texts'),
+        ("equipment", "0005_alter_equipmentmodelspecification_specification_type"),
+        ("equipment", "0012_help_texts"),
     ]
 
-    operations = [
-    ]
+    operations = []

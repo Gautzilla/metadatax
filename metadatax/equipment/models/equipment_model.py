@@ -52,7 +52,9 @@ class EquipmentModelSpecification(models.Model):
     def __str__(self):
         return f"{self.model.__str__()} - {self.specification_type.model} [{self.specification_id}]"
 
-    model = models.ForeignKey(EquipmentModel, on_delete=models.CASCADE, related_name="specification_relations")
+    model = models.ForeignKey(
+        EquipmentModel, on_delete=models.CASCADE, related_name="specification_relations"
+    )
 
     specification_type = models.ForeignKey(
         ContentType,
@@ -64,7 +66,7 @@ class EquipmentModelSpecification(models.Model):
                 "HydrophoneSpecification".lower(),
                 "RecorderSpecification".lower(),
                 "StorageSpecification".lower(),
-            ]
+            ],
         },
     )
     specification_id = models.PositiveBigIntegerField()

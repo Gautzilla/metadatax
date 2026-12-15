@@ -3,6 +3,7 @@ from django.db import models
 from metadatax.bibliography.models import Bibliography
 from metadatax.common.models import Accessibility, ContactRelation
 from metadatax.utils import custom_fields
+
 from .__enums__ import Financing
 from .project_type import ProjectType
 
@@ -32,7 +33,7 @@ class Project(models.Model):
         blank=True,
         null=True,
         help_text="Accessibility level of the data. If the availability is not sure or non-uniform within the project, "
-                  "the default value is upon request.",
+        "the default value is upon request.",
     )
     doi = models.CharField(
         max_length=255,
@@ -47,17 +48,17 @@ class Project(models.Model):
         on_delete=models.SET_NULL,
         related_name="projects",
         help_text="Description of the type of the project "
-                  "(e.g., research, marine renewable energies, long monitoring,...).",
+        "(e.g., research, marine renewable energies, long monitoring,...).",
     )
     start_date = custom_fields.DateField(
         blank=True,
         null=True,
-        help_text='Start date of the project',
+        help_text="Start date of the project",
     )
     end_date = custom_fields.DateField(
         blank=True,
         null=True,
-        help_text='End date of the project',
+        help_text="End date of the project",
     )
     project_goal = models.TextField(
         blank=True, null=True, help_text="Description of the goal of the project."
@@ -70,7 +71,5 @@ class Project(models.Model):
     )
 
     related_bibliography = models.ManyToManyField(
-        Bibliography,
-        related_name="related_projects",
-        blank=True
+        Bibliography, related_name="related_projects", blank=True
     )

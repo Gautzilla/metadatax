@@ -19,11 +19,15 @@ def migrate_biblio(apps, _):
         elif b.type == "C":
             b.conference_name = b.conference_information.conference_name
             b.conference_location = b.conference_information.conference_location
-            b.conference_abstract_book_url = b.conference_information.conference_abstract_book_url
+            b.conference_abstract_book_url = (
+                b.conference_information.conference_abstract_book_url
+            )
         elif b.type == "P":
             b.conference_name = b.conference_information.conference_name
             b.conference_location = b.conference_information.conference_location
-            b.conference_abstract_book_url = b.conference_information.conference_abstract_book_url
+            b.conference_abstract_book_url = (
+                b.conference_information.conference_abstract_book_url
+            )
             b.poster_url = b.poster_information.poster_url
         b.save()
 
@@ -82,19 +86,15 @@ def migrate_tags(apps, _):
     new_tags = []
     new_items = []
     biblio_ct, _ = ct_model.objects.get_or_create(
-        app_label='bibliography',
-        model='bibliography',
+        app_label="bibliography",
+        model="bibliography",
     )
     for t in old_tag_model.objects.all():
         new_t = tag_model(name=t.name)
         new_tags.append(new_t)
         for b in t.bibliography_set.all():
             new_items.append(
-                tagged_item_model(
-                    tag=new_t,
-                    item_type=biblio_ct,
-                    item_id=b.id
-                )
+                tagged_item_model(tag=new_t, item_type=biblio_ct, item_id=b.id)
             )
     tag_model.objects.bulk_create(new_tags)
     tagged_item_model.objects.bulk_create(new_items)
@@ -105,8 +105,8 @@ def reverse_migrate_tags(apps, _):
     tagged_item_model = apps.get_model("common", "TaggedItem")
     ct_model = apps.get_model("contenttypes", "ContentType")
     biblio_ct, _ = ct_model.get_or_create.get(
-        app_label='bibliography',
-        model='bibliography',
+        app_label="bibliography",
+        model="bibliography",
     )
     for item in tagged_item_model.objects.filter(item_type=biblio_ct):
         old_t, _ = old_tag_model.objects.get_or_create(name=item.name)
@@ -115,197 +115,200 @@ def reverse_migrate_tags(apps, _):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ('common', '0009_tag'),
-        ('bibliography', '0006_alter_author_contact'),
+        ("common", "0009_tag"),
+        ("bibliography", "0006_alter_author_contact"),
     ]
 
     operations = [
         # Update table
         migrations.AlterModelTable(
-            name='author',
-            table='mx_bibliography_author',
+            name="author",
+            table="mx_bibliography_author",
         ),
         migrations.AlterModelOptions(
-            name='author',
-            options={'ordering': ['order', 'person__last_name']},
+            name="author",
+            options={"ordering": ["order", "person__last_name"]},
         ),
         migrations.AlterField(
-            model_name='author',
-            name='order',
+            model_name="author",
+            name="order",
             field=models.PositiveIntegerField(blank=True, null=True),
         ),
         migrations.AlterField(
-            model_name='author',
-            name='person',
-            field=models.ForeignKey(default=0, on_delete=models.deletion.CASCADE, related_name='authors',
-                                    to='common.person'),
+            model_name="author",
+            name="person",
+            field=models.ForeignKey(
+                default=0,
+                on_delete=models.deletion.CASCADE,
+                related_name="authors",
+                to="common.person",
+            ),
             preserve_default=False,
         ),
         migrations.AlterModelTable(
-            name='bibliography',
-            table='mx_bibliography_bibliography',
+            name="bibliography",
+            table="mx_bibliography_bibliography",
         ),
         # Add fields
         migrations.AddField(
-            model_name='bibliography',
-            name='article_nb',
+            model_name="bibliography",
+            name="article_nb",
             field=models.PositiveIntegerField(blank=True, null=True),
         ),
         migrations.AddField(
-            model_name='bibliography',
-            name='conference_abstract_book_url',
+            model_name="bibliography",
+            name="conference_abstract_book_url",
             field=models.URLField(blank=True, null=True),
         ),
         migrations.AddField(
-            model_name='bibliography',
-            name='conference_location',
-            field=models.CharField(blank=True, help_text='format: {City}, {Country}', max_length=255, null=True),
+            model_name="bibliography",
+            name="conference_location",
+            field=models.CharField(
+                blank=True,
+                help_text="format: {City}, {Country}",
+                max_length=255,
+                null=True,
+            ),
         ),
         migrations.AddField(
-            model_name='bibliography',
-            name='conference_name',
+            model_name="bibliography",
+            name="conference_name",
             field=models.CharField(blank=True, max_length=255, null=True),
         ),
         migrations.AddField(
-            model_name='bibliography',
-            name='issue_nb',
+            model_name="bibliography",
+            name="issue_nb",
             field=models.PositiveIntegerField(blank=True, null=True),
         ),
         migrations.AddField(
-            model_name='bibliography',
-            name='journal',
+            model_name="bibliography",
+            name="journal",
             field=models.CharField(blank=True, max_length=255, null=True),
         ),
         migrations.AddField(
-            model_name='bibliography',
-            name='pages_from',
+            model_name="bibliography",
+            name="pages_from",
             field=models.PositiveIntegerField(blank=True, null=True),
         ),
         migrations.AddField(
-            model_name='bibliography',
-            name='pages_to',
+            model_name="bibliography",
+            name="pages_to",
             field=models.PositiveIntegerField(blank=True, null=True),
         ),
         migrations.AddField(
-            model_name='bibliography',
-            name='poster_url',
+            model_name="bibliography",
+            name="poster_url",
             field=models.URLField(blank=True, null=True),
         ),
         migrations.AddField(
-            model_name='bibliography',
-            name='publication_place',
+            model_name="bibliography",
+            name="publication_place",
             field=models.CharField(blank=True, max_length=255, null=True),
         ),
         migrations.AddField(
-            model_name='bibliography',
-            name='repository_url',
+            model_name="bibliography",
+            name="repository_url",
             field=models.URLField(blank=True, null=True),
         ),
         migrations.AddField(
-            model_name='bibliography',
-            name='volumes',
+            model_name="bibliography",
+            name="volumes",
             field=models.CharField(blank=True, max_length=255, null=True),
         ),
-
         # Create proxies
         migrations.CreateModel(
-            name='Article',
-            fields=[
-            ],
+            name="Article",
+            fields=[],
             options={
-                'proxy': True,
-                'constraints': [],
-                'indexes': [],
+                "proxy": True,
+                "constraints": [],
+                "indexes": [],
             },
-            bases=('bibliography.bibliography',),
+            bases=("bibliography.bibliography",),
         ),
         migrations.CreateModel(
-            name='Conference',
-            fields=[
-            ],
+            name="Conference",
+            fields=[],
             options={
-                'proxy': True,
-                'constraints': [],
-                'indexes': [],
+                "proxy": True,
+                "constraints": [],
+                "indexes": [],
             },
-            bases=('bibliography.bibliography',),
+            bases=("bibliography.bibliography",),
         ),
         migrations.CreateModel(
-            name='Software',
-            fields=[
-            ],
+            name="Software",
+            fields=[],
             options={
-                'proxy': True,
-                'constraints': [],
-                'indexes': [],
+                "proxy": True,
+                "constraints": [],
+                "indexes": [],
             },
-            bases=('bibliography.bibliography',),
+            bases=("bibliography.bibliography",),
         ),
         migrations.CreateModel(
-            name='Poster',
-            fields=[
-            ],
+            name="Poster",
+            fields=[],
             options={
-                'proxy': True,
-                'constraints': [],
-                'indexes': [],
+                "proxy": True,
+                "constraints": [],
+                "indexes": [],
             },
-            bases=('bibliography.conference',),
+            bases=("bibliography.conference",),
         ),
         # Migrate
         migrations.RunPython(migrate_biblio, reverse_migrate_biblio),
         migrations.RunPython(migrate_tags, reverse_migrate_tags),
-
         # Remove fields
         migrations.RemoveConstraint(
-            model_name='bibliography',
-            name='Article has required information',
+            model_name="bibliography",
+            name="Article has required information",
         ),
         migrations.RemoveField(
-            model_name='bibliography',
-            name='article_information',
+            model_name="bibliography",
+            name="article_information",
         ),
         migrations.DeleteModel(
-            name='BibliographyArticle',
+            name="BibliographyArticle",
         ),
         migrations.RemoveConstraint(
-            model_name='bibliography',
-            name='Software has required information',
+            model_name="bibliography",
+            name="Software has required information",
         ),
         migrations.RemoveField(
-            model_name='bibliography',
-            name='software_information',
+            model_name="bibliography",
+            name="software_information",
         ),
         migrations.DeleteModel(
-            name='BibliographySoftware',
+            name="BibliographySoftware",
         ),
         migrations.RemoveConstraint(
-            model_name='bibliography',
-            name='Poster has required information',
+            model_name="bibliography",
+            name="Poster has required information",
         ),
         migrations.RemoveField(
-            model_name='bibliography',
-            name='poster_information',
+            model_name="bibliography",
+            name="poster_information",
         ),
         migrations.DeleteModel(
-            name='BibliographyPoster',
+            name="BibliographyPoster",
         ),
         migrations.RemoveConstraint(
-            model_name='bibliography',
-            name='Conference has required information',
+            model_name="bibliography",
+            name="Conference has required information",
         ),
         migrations.RemoveField(
-            model_name='bibliography',
-            name='conference_information',
+            model_name="bibliography",
+            name="conference_information",
         ),
         migrations.DeleteModel(
-            name='BibliographyConference',
+            name="BibliographyConference",
         ),
         migrations.RemoveField(
-            model_name='bibliography',
-            name='tags',
+            model_name="bibliography",
+            name="tags",
         ),
         migrations.DeleteModel(
-            name='Tag',
+            name="Tag",
         ),
     ]

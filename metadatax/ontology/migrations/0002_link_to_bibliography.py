@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("bibliography", "0001_initial"),
         ("ontology", "0001_initial"),

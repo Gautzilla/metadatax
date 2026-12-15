@@ -1,14 +1,15 @@
 from django.db import models
 
-from metadatax.common.models import Person, Institution
+from metadatax.common.models import Institution, Person
+
 from .bibliography import Bibliography
 
 
 class Author(models.Model):
     class Meta:
-        db_table = 'mx_bibliography_author'
+        db_table = "mx_bibliography_author"
         unique_together = (("order", "bibliography"),)
-        ordering = ['order', 'person__last_name']
+        ordering = ["order", "person__last_name"]
 
     def __str__(self):
         return f"{self.order} {self.person}"

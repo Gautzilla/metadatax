@@ -2,7 +2,10 @@ import graphene
 from django_sidekit.schema.types import ExtendedNode
 
 from metadatax.bibliography.models import Software
-from metadatax.bibliography.schema.enums import BibliographyStatusEnum, BibliographyTypeEnum
+from metadatax.bibliography.schema.enums import (
+    BibliographyStatusEnum,
+    BibliographyTypeEnum,
+)
 from metadatax.common.schema.nodes.tag import TagNode
 
 

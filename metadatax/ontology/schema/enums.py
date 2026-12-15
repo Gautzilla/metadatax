@@ -1,11 +1,11 @@
 from django_sidekit.schema.types import ExtendedEnumType
 
-from metadatax.ontology.models import SignalShape, SignalPlurality, LabelDisplay
+from metadatax.ontology.models import LabelDisplay, SignalPlurality, SignalShape
 
 __all__ = [
-    'SignalPluralityEnum',
-    'SignalShapeEnum',
-    'LabelDisplayEnum',
+    "LabelDisplayEnum",
+    "SignalPluralityEnum",
+    "SignalShapeEnum",
 ]
 
 
@@ -13,18 +13,18 @@ class SignalShapeEnum(ExtendedEnumType):
     class Meta:
         enum = SignalShape
 
-    Stationary = 'S'
-    Pulse = 'P'
-    FrequencyModulation = 'FM'
+    Stationary = "S"
+    Pulse = "P"
+    FrequencyModulation = "FM"
 
 
 class SignalPluralityEnum(ExtendedEnumType):
     class Meta:
         enum = SignalPlurality
 
-    One = 'O'
-    Set = 'S'
-    RepetitiveSet = 'RS'
+    One = "O"
+    Set = "S"
+    RepetitiveSet = "RS"
 
 
 class LabelDisplayEnum(ExtendedEnumType):

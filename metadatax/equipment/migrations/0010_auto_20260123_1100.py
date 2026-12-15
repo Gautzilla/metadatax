@@ -4,20 +4,27 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('equipment', '0009_clean'),
+        ("equipment", "0009_clean"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='hydrophonespecification',
-            name='max_bandwidth',
-            field=models.FloatField(blank=True, help_text='Upper limiting frequency (in Hz) within a more or less flat response of the hydrophone, pre-amplification included if applicable.', null=True),
+            model_name="hydrophonespecification",
+            name="max_bandwidth",
+            field=models.FloatField(
+                blank=True,
+                help_text="Upper limiting frequency (in Hz) within a more or less flat response of the hydrophone, pre-amplification included if applicable.",
+                null=True,
+            ),
         ),
         migrations.AlterField(
-            model_name='hydrophonespecification',
-            name='min_bandwidth',
-            field=models.FloatField(blank=True, help_text='Lower limiting frequency (in Hz) for a more or less flat response of the hydrophone, pre-amplification included if applicable.', null=True),
+            model_name="hydrophonespecification",
+            name="min_bandwidth",
+            field=models.FloatField(
+                blank=True,
+                help_text="Lower limiting frequency (in Hz) for a more or less flat response of the hydrophone, pre-amplification included if applicable.",
+                null=True,
+            ),
         ),
     ]

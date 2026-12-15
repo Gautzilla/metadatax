@@ -1,8 +1,13 @@
 from django.contrib.contenttypes.models import ContentType
 from rest_framework import serializers
 
-from metadatax.common.serializers import InstitutionSerializer, PersonSerializer, TeamSerializer
+from metadatax.common.serializers import (
+    InstitutionSerializer,
+    PersonSerializer,
+    TeamSerializer,
+)
 from metadatax.equipment.models import Platform
+
 from .platform_type import PlatformTypeSerializer
 
 
@@ -12,7 +17,9 @@ class PlatformSerializer(serializers.ModelSerializer):
     type = PlatformTypeSerializer()
 
     owner = serializers.SerializerMethodField()
-    owner_type = serializers.SlugRelatedField('model', queryset=ContentType.objects.all())
+    owner_type = serializers.SlugRelatedField(
+        "model", queryset=ContentType.objects.all()
+    )
 
     class Meta:
         model = Platform
@@ -27,9 +34,9 @@ class PlatformSerializer(serializers.ModelSerializer):
 
         # Map content types to their serializers
         serializer_map = {
-            'person': PersonSerializer,
-            'team': TeamSerializer,
-            'institution': InstitutionSerializer,
+            "person": PersonSerializer,
+            "team": TeamSerializer,
+            "institution": InstitutionSerializer,
         }
 
         model_name = obj.owner_type.model
@@ -39,4 +46,4 @@ class PlatformSerializer(serializers.ModelSerializer):
             return serializer_class(obj.owner).data
 
         # Fallback: return basic representation
-        return {'id': obj.owner_id}
+        return {"id": obj.owner_id}

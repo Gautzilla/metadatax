@@ -9,14 +9,14 @@ https://docs.djangoproject.com/en/3.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/3.2/ref/settings/
 """
-import sys
+
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 load_dotenv()
 
-import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -30,8 +30,8 @@ DEBUG = env_debug.lower() == "True".lower()
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = (
-        os.environ.get("SECRET_KEY")
-        or "django-insecure-5aw47ol+qg@^43cys*-@#7en6i-)9-n=+l3vm(p1+#l+(3lma+"
+    os.environ.get("SECRET_KEY")
+    or "django-insecure-5aw47ol+qg@^43cys*-@#7en6i-)9-n=+l3vm(p1+#l+(3lma+"
 )
 
 ALLOWED_HOSTS = ["localhost"]
@@ -67,7 +67,7 @@ INSTALLED_APPS = [
     "metadatax.acquisition.apps.MetadataxAcquisitionConfig",
     "metadatax.equipment.apps.MetadataxEquipmentConfig",
     "metadatax.ontology.apps.OntologyConfig",
-    "django_sidekit"
+    "django_sidekit",
 ]
 
 MIDDLEWARE = [

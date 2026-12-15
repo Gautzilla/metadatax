@@ -1,13 +1,14 @@
-from django import forms
 import graphene
+from django import forms
 from graphene import Field
 from graphene_django.forms.mutation import DjangoModelFormMutation
 
 from metadatax.acquisition.models import ChannelConfiguration
+
 from ..nodes import ChannelConfigurationNode
 from .deployment import DeploymentInput
-from .recorder_specification import ChannelConfigurationRecorderSpecificationInput
 from .detector_specification import ChannelConfigurationDetectorSpecificationInput
+from .recorder_specification import ChannelConfigurationRecorderSpecificationInput
 
 
 class ChannelConfigurationInput(graphene.InputObjectType):
@@ -35,10 +36,10 @@ class ChannelConfigurationInput(graphene.InputObjectType):
 class ChannelConfigurationForm(forms.ModelForm):
     class Meta:
         model = ChannelConfiguration
-        fields = '__all__'
+        fields = "__all__"
         widgets = {
-            'record_start_date': forms.TextInput(),
-            'record_end_date': forms.TextInput(),
+            "record_start_date": forms.TextInput(),
+            "record_end_date": forms.TextInput(),
         }
 
 

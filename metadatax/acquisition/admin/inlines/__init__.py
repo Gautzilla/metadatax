@@ -1,5 +1,11 @@
 from .campaign import CampaignInline
+from .deployment_contact import DeploymentContactInline
+from .project_contact import ProjectContactInline
 from .site import SiteInline
 
-from .project_contact import ProjectContactInline
-from .deployment_contact import DeploymentContactInline
+__all__ = [
+    "CampaignInline",
+    "DeploymentContactInline",
+    "ProjectContactInline",
+    "SiteInline",
+]

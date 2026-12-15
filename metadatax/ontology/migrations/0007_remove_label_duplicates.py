@@ -14,7 +14,9 @@ def merge_duplicates(apps, schema_editor):
         )
         if dupes.exists():
             for duplicate in dupes:
-                for conf in duplicate.channel_configuration_detector_specifications.all():
+                for (
+                    conf
+                ) in duplicate.channel_configuration_detector_specifications.all():
                     conf.labels.add(label)
                     conf.labels.remove(duplicate)
                 for detector in duplicate.acoustic_detectors.all():

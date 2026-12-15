@@ -1,6 +1,7 @@
 """Meta_auth related models"""
+
 from django.contrib.auth.models import AbstractUser, Permission
-from django.db.models import CharField, BooleanField, EmailField
+from django.db.models import BooleanField, CharField, EmailField
 from django.utils.translation import gettext_lazy
 
 

@@ -4,20 +4,19 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('common', '0009_tag'),
+        ("common", "0009_tag"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='team',
-            name='mail',
+            model_name="team",
+            name="mail",
             field=models.EmailField(blank=True, max_length=255, null=True),
         ),
         migrations.AddField(
-            model_name='team',
-            name='website',
+            model_name="team",
+            name="website",
             field=models.URLField(blank=True, max_length=255, null=True),
         ),
     ]

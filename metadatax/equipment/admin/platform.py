@@ -8,7 +8,9 @@ from metadatax.equipment.serializers.platform import PlatformSerializer
 
 @admin.register(Platform)
 class PlatformAdmin(ExtendedModelAdmin):
-    actions = ["export", ]
+    actions = [
+        "export",
+    ]
     serializer = PlatformSerializer
     form = PlatformForm
     list_display = [
@@ -32,15 +34,18 @@ class PlatformAdmin(ExtendedModelAdmin):
         "provider",
     ]
     fieldsets = [
-        (None, {
-            'fields': [
-                "owner",
-                "provider",
-                "type",
-                "name",
-                "description",
-            ],
-        }),
+        (
+            None,
+            {
+                "fields": [
+                    "owner",
+                    "provider",
+                    "type",
+                    "name",
+                    "description",
+                ],
+            },
+        ),
     ]
 
     @admin.display(description="Owner")

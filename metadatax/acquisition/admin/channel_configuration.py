@@ -1,4 +1,5 @@
 """Acquisition metadata administration"""
+
 import re
 
 from django.contrib import admin, messages
@@ -16,7 +17,6 @@ from metadatax.acquisition.forms import ChannelConfigurationForm
 from metadatax.acquisition.models import ChannelConfiguration
 from metadatax.acquisition.serializers import ChannelConfigurationSerializer
 from metadatax.equipment.models import Equipment
-
 
 # Source - https://stackoverflow.com/a/4054256
 # Posted by Jeff Triplett
@@ -92,21 +92,24 @@ class ChannelConfigurationAdmin(ExtendedModelAdmin):
     ]
 
     fieldsets = [
-        (None, {
-            'fields': [
-                'deployment',
-                'storages',
-                'continuous',
-                'duty_cycle_on',
-                'duty_cycle_off',
-                'instrument_depth',
-                'timezone',
-                "is_lost",
-                'record_start_date',
-                'record_end_date',
-                'extra_information'
-            ],
-        }),
+        (
+            None,
+            {
+                "fields": [
+                    "deployment",
+                    "storages",
+                    "continuous",
+                    "duty_cycle_on",
+                    "duty_cycle_off",
+                    "instrument_depth",
+                    "timezone",
+                    "is_lost",
+                    "record_start_date",
+                    "record_end_date",
+                    "extra_information",
+                ],
+            },
+        ),
         (
             "Recording",
             {
@@ -119,8 +122,8 @@ class ChannelConfigurationAdmin(ExtendedModelAdmin):
                     "sample_depth",
                     "gain",
                     "channel_name",
-                ]
-            }
+                ],
+            },
         ),
         (
             "Detections",
@@ -134,8 +137,8 @@ class ChannelConfigurationAdmin(ExtendedModelAdmin):
                     "max_frequency",
                     "filter",
                     "configuration",
-                ]
-            }
+                ],
+            },
         ),
         (
             "Files",
@@ -143,7 +146,7 @@ class ChannelConfigurationAdmin(ExtendedModelAdmin):
                 "fields": [
                     "csv_audio_file",
                 ]
-            }
+            },
         ),
     ]
 
@@ -151,13 +154,17 @@ class ChannelConfigurationAdmin(ExtendedModelAdmin):
     def display_recorder_specification(self, obj: ChannelConfiguration):
         if not obj.recorder_specification:
             return None
-        return mark_safe("<br/>".join(re.split(r"\s-\s", obj.recorder_specification.__str__())))
+        return mark_safe(
+            "<br/>".join(re.split(r"\s-\s", obj.recorder_specification.__str__()))
+        )
 
     @admin.display(description="Detector specification")
     def display_detector_specification(self, obj: ChannelConfiguration):
         if not obj.detector_specification:
             return None
-        return mark_safe("<br/>".join(re.split(r"\s-\s", obj.detector_specification.__str__())))
+        return mark_safe(
+            "<br/>".join(re.split(r"\s-\s", obj.detector_specification.__str__()))
+        )
 
     @admin.display(description="Storages")
     def list_storages(self, obj: ChannelConfiguration):
@@ -168,9 +175,7 @@ class ChannelConfigurationAdmin(ExtendedModelAdmin):
             kwargs["queryset"] = Equipment.objects.filter(
                 model__specification_relations__specification_type__model="StorageSpecification".lower()
             )
-            kwargs[
-                "help_text"
-            ] = """
+            kwargs["help_text"] = """
                 Only storages are shown here.
                 If an instrument is missing, update one or add a new one in the Metadatax Equipment > Equipment table.
             """
@@ -180,7 +185,11 @@ class ChannelConfigurationAdmin(ExtendedModelAdmin):
     @transaction.atomic()
     def duplicate_event(self, request, queryset):
         if queryset.count() != 1:
-            self.message_user(request, "You should select only one record to duplicate", level=messages.ERROR)
+            self.message_user(
+                request,
+                "You should select only one record to duplicate",
+                level=messages.ERROR,
+            )
             return
         object: ChannelConfiguration = queryset.first()
         object.id = None
@@ -200,32 +209,43 @@ class ChannelConfigurationAdmin(ExtendedModelAdmin):
             ds.save()
             for ff in output_formats:
                 ds.output_formats.add(ff)
-            for l in labels:
-                ds.labels.add(l)
+            for label in labels:
+                ds.labels.add(label)
             object.detector_specification = ds
         object.save()
 
         return HttpResponseRedirect(
-            reverse('admin:acquisition_channelconfiguration_change', kwargs={'object_id': object.id})
+            reverse(
+                "admin:acquisition_channelconfiguration_change",
+                kwargs={"object_id": object.id},
+            )
         )
 
     def get_queryset(self, request):
-        return super().get_queryset(request).prefetch_related(
-            "storages",
-            "storages__model",
-            "recorder_specification__recording_formats",
-            "detector_specification__output_formats",
-            "detector_specification__labels",
-        ).select_related(
-            "deployment",
-            "recorder_specification",
-            "recorder_specification__recorder",
-            "recorder_specification__recorder__model",
-            "recorder_specification__hydrophone",
-            "recorder_specification__hydrophone__model",
-            "detector_specification",
-            "detector_specification__detector",
-            "detector_specification__detector__model",
+        return (
+            super()
+            .get_queryset(request)
+            .prefetch_related(
+                "storages",
+                "storages__model",
+                "recorder_specification__recording_formats",
+                "detector_specification__output_formats",
+                "detector_specification__labels",
+            )
+            .select_related(
+                "deployment",
+                "recorder_specification",
+                "recorder_specification__recorder",
+                "recorder_specification__recorder__model",
+                "recorder_specification__hydrophone",
+                "recorder_specification__hydrophone__model",
+                "detector_specification",
+                "detector_specification__detector",
+                "detector_specification__detector__model",
+            )
         )
 
-    actions = [duplicate_event, "export", ]
+    actions = [
+        duplicate_event,
+        "export",
+    ]

@@ -20,8 +20,7 @@ class StorageSpecification(models.Model):
         return ", ".join(info)
 
     def __eq__(self, other: "StorageSpecification") -> bool:
-        return (self.capacity == other.capacity and
-                self.type == other.type)
+        return self.capacity == other.capacity and self.type == other.type
 
     capacity = custom_fields.ByteField(
         help_text="Capacity of the storage.",

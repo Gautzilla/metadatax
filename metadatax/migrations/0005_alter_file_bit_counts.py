@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("metadatax", "0004_alter_channelconfiguration_recording_format_and_more"),
     ]

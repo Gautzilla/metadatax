@@ -1,8 +1,8 @@
 """Acquisition metadata administration"""
+
 import csv
 import io
 from datetime import datetime
-from typing import Optional
 
 from django import forms
 from django.contrib import admin
@@ -14,6 +14,7 @@ from django_sidekit.admin import ExtendedModelAdmin
 
 from metadatax.acquisition.models import Deployment, DeploymentMobilePosition
 from metadatax.acquisition.serializers import DeploymentExportSerializer
+
 from .inlines import DeploymentContactInline
 
 
@@ -33,9 +34,7 @@ class DeploymentForm(forms.ModelForm):
     def save(self, commit=True):
         instance: Deployment = super().save(commit=commit)
         instance.save()
-        csv_file: Optional[InMemoryUploadedFile] = self.cleaned_data.get(
-            "csv_file", None
-        )
+        csv_file: InMemoryUploadedFile | None = self.cleaned_data.get("csv_file", None)
         if csv_file is None:
             return instance
         content = csv_file.read().decode("utf-8")
@@ -50,11 +49,11 @@ class DeploymentForm(forms.ModelForm):
     def get_value(self, file, headers, index):
         try:
             return float(file.get(headers[index]))
-        except:
+        except:  # noqa: E722
             return 0
 
     def create_mobile_platform(
-            self, instance, file, headers
+        self, instance, file, headers
     ) -> DeploymentMobilePosition:
         tz = timezone.get_current_timezone()
         return DeploymentMobilePosition(
@@ -74,7 +73,10 @@ class DeploymentForm(forms.ModelForm):
 @admin.register(Deployment)
 class DeploymentAdmin(ExtendedModelAdmin):
     """Deployment presentation in DjangoAdmin"""
-    actions = ["export", ]
+
+    actions = [
+        "export",
+    ]
 
     serializer = DeploymentExportSerializer
     form = DeploymentForm
@@ -115,9 +117,7 @@ class DeploymentAdmin(ExtendedModelAdmin):
         (
             "Location",
             {
-                "classes": [
-                    "wide"
-                ],
+                "classes": ["wide"],
                 "fields": [
                     "site",
                     "platform",
@@ -131,9 +131,7 @@ class DeploymentAdmin(ExtendedModelAdmin):
         (
             "Deployment & Recovery",
             {
-                "classes": [
-                    "wide"
-                ],
+                "classes": ["wide"],
                 "fields": [
                     "campaign",
                     ("deployment_date", "deployment_vessel"),
@@ -152,9 +150,7 @@ class DeploymentAdmin(ExtendedModelAdmin):
         "platform",
         "campaign",
     ]
-    inlines = [
-        DeploymentContactInline
-    ]
+    inlines = [DeploymentContactInline]
 
     @admin.display(description="Contacts")
     def list_contacts(self, obj: Deployment) -> str:

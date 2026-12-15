@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
-from metadatax.data.models import FileFormat, DetectionFile
+from metadatax.data.models import DetectionFile, FileFormat
+
 from .detection_properties import DetectionPropertiesSerializer
 
 

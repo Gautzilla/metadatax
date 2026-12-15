@@ -13,7 +13,8 @@ from metadatax.ontology.models import Label
 def validate_detector(value: int):
     equipment = Equipment.objects.get(id=value)
     if not equipment.model.specification_relations.filter(
-            specification_type__model="AcousticDetectorSpecification").exists():
+        specification_type__model="AcousticDetectorSpecification"
+    ).exists():
         raise ValidationError(
             _("The selected equipment doesn't have acoustic detector specification"),
             params={"equipment": equipment},
@@ -28,7 +29,7 @@ class ChannelConfigurationDetectorSpecification(models.Model):
         info = [
             str(self.detector),
             f"({', '.join([str(f) for f in self.output_formats.all()])})",
-            f"({', '.join([str(l) for l in self.labels.all()])})",
+            f"({', '.join([str(label) for label in self.labels.all()])})",
         ]
         if self.min_frequency:
             info.append(f">{self.min_frequency}Hz")
@@ -67,10 +68,10 @@ class ChannelConfigurationDetectorSpecification(models.Model):
     filter = models.TextField(
         blank=True,
         null=True,
-        help_text='Filter applied to the configuration',
+        help_text="Filter applied to the configuration",
     )
     configuration = models.TextField(
         blank=True,
         null=True,
-        help_text='Description of the configuration',
+        help_text="Description of the configuration",
     )

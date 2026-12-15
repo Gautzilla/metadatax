@@ -1,12 +1,13 @@
 import graphene
 from django_sidekit.schema.types import ExtendedNode
-from metadatax.common.models import Person, Team, Institution, ContactRelation
+
+from metadatax.common.models import ContactRelation, Institution, Person, Team
 from metadatax.common.schema.unions import ContactUnion
 
+from ..enums import RoleEnum
 from .institution import InstitutionNode
 from .person import PersonNode
 from .team import TeamNode
-from ..enums import RoleEnum
 
 
 class ContactRelationNode(ExtendedNode):
@@ -14,13 +15,8 @@ class ContactRelationNode(ExtendedNode):
 
     class Meta:
         model = ContactRelation
-        fields = (
-            'role',
-            'contact_type',
-            'contact'
-        )
-        filter_fields = {
-        }
+        fields = ("role", "contact_type", "contact")
+        filter_fields = {}
 
     contact_type = graphene.NonNull(graphene.String)
     contact = ContactUnion()

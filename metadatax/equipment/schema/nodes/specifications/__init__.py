@@ -1,12 +1,17 @@
-from graphene import relay
 import graphene.types
+from graphene import relay
 
-from metadatax.equipment.models import AcousticDetectorSpecification, HydrophoneSpecification, StorageSpecification, \
-    RecorderSpecification
+from metadatax.equipment.models import (
+    AcousticDetectorSpecification,
+    HydrophoneSpecification,
+    RecorderSpecification,
+    StorageSpecification,
+)
+
 from .acoustic_detector_specification import AcousticDetectorSpecificationNode
 from .hydrophone_specification import HydrophoneSpecificationNode
-from .storage_specification import StorageSpecificationNode
 from .recorder_specification import RecorderSpecificationNode
+from .storage_specification import StorageSpecificationNode
 
 
 class EquipmentSpecificationUnion(graphene.types.Union):

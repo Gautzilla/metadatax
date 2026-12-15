@@ -1,5 +1,8 @@
 from django import forms
-from django_sidekit.schema.mutations import ModelDeleteMutation, ExtendedModelFormMutation
+from django_sidekit.schema.mutations import (
+    ExtendedModelFormMutation,
+    ModelDeleteMutation,
+)
 
 from metadatax.ontology.models import Source
 
@@ -7,7 +10,7 @@ from metadatax.ontology.models import Source
 class SourceForm(forms.ModelForm):
     class Meta:
         model = Source
-        exclude = ('related_bibliography',)
+        exclude = ("related_bibliography",)
 
 
 class PostSourceMutation(ExtendedModelFormMutation):

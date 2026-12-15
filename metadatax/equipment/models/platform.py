@@ -3,6 +3,7 @@ from django.contrib.contenttypes.models import ContentType
 from django.db import models
 
 from metadatax.common.models import Institution
+
 from .platform_type import PlatformType
 
 
@@ -27,18 +28,20 @@ class Platform(models.Model):
                 "person",
                 "team",
                 "institution",
-            ]
+            ],
         },
-        blank=True, null=True
+        blank=True,
+        null=True,
     )
-    owner_id = models.PositiveBigIntegerField(
-        blank=True, null=True
-    )
+    owner_id = models.PositiveBigIntegerField(blank=True, null=True)
     owner = GenericForeignKey("owner_type", "owner_id")
 
     provider = models.ForeignKey(
-        Institution, on_delete=models.PROTECT, related_name="provided_platforms",
-        blank=True, null=True
+        Institution,
+        on_delete=models.PROTECT,
+        related_name="provided_platforms",
+        blank=True,
+        null=True,
     )
     type = models.ForeignKey(
         PlatformType, on_delete=models.PROTECT, related_name="platforms"

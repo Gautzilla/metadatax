@@ -1,13 +1,11 @@
 import graphene
 from graphene import relay
 
-from metadatax.data.models import File, AudioFile, DetectionFile
+from metadatax.data.models import AudioFile, DetectionFile, File
+
 from .nodes import AudioFileNode, DetectionFileNode
 
-__all__ = [
-    'FileUnion',
-    'FileUnionConnection'
-]
+__all__ = ["FileUnion", "FileUnionConnection"]
 
 
 class FileUnion(graphene.types.Union):

@@ -1,9 +1,10 @@
 import graphene
-from django_sidekit.schema.types import ExtendedNode
 import graphene_django_optimizer
+from django_sidekit.schema.types import ExtendedNode
 
 from metadatax.acquisition.models import Deployment
 from metadatax.common.schema import ContactRelationNode
+
 from .deployment_mobile_position import DeploymentMobilePositionNode
 
 

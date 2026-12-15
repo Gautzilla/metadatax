@@ -1,9 +1,10 @@
-from django_sidekit.schema.types import ExtendedNode
 import graphene
 import graphene_django_optimizer
+from django_sidekit.schema.types import ExtendedNode
 
 from metadatax.ontology.models import Label, LabelDisplay
-from ..enums import SignalShapeEnum, SignalPluralityEnum, LabelDisplayEnum
+
+from ..enums import LabelDisplayEnum, SignalPluralityEnum, SignalShapeEnum
 
 
 class LabelNode(ExtendedNode):
@@ -24,10 +25,7 @@ class LabelNode(ExtendedNode):
             "mean_duration": ["exact", "lt", "lte", "gt", "gte"],
         }
 
-    display = graphene.String(
-        required=True,
-        display=graphene.NonNull(LabelDisplayEnum)
-    )
+    display = graphene.String(required=True, display=graphene.NonNull(LabelDisplayEnum))
 
     @graphene_django_optimizer.resolver_hints()
     def resolve_display(self: Label, info, display: LabelDisplay) -> str:

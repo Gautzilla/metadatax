@@ -1,11 +1,10 @@
-import graphene
 from django_sidekit.schema.types import ExtendedEnumType
 
 from metadatax.bibliography.models import BibliographyStatus, BibliographyType
 
 __all__ = [
-    'BibliographyStatusEnum',
-    'BibliographyTypeEnum',
+    "BibliographyStatusEnum",
+    "BibliographyTypeEnum",
 ]
 
 
@@ -13,15 +12,15 @@ class BibliographyStatusEnum(ExtendedEnumType):
     class Meta:
         enum = BibliographyStatus
 
-    Upcoming = 'U'
-    Published = 'P'
+    Upcoming = "U"
+    Published = "P"
 
 
 class BibliographyTypeEnum(ExtendedEnumType):
     class Meta:
         enum = BibliographyType
 
-    Software = 'S'
-    Article = 'A'
-    Conference = 'C'
-    Poster = 'P'
+    Software = "S"
+    Article = "A"
+    Conference = "C"
+    Poster = "P"

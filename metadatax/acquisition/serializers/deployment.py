@@ -3,6 +3,7 @@ from rest_framework import serializers
 from metadatax.acquisition.models.deployment import Deployment
 from metadatax.common.serializers import ContactRoleSerializer
 from metadatax.equipment.serializers import PlatformSerializer
+
 from .campaign import CampaignSerializer
 from .channel_configuration import ChannelConfigurationSerializer
 from .deployment_mobile_position import DeploymentMobilePositionSerializer

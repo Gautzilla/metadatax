@@ -1,11 +1,12 @@
-from django import forms
 import graphene
+from django import forms
 from graphene import Field
 from graphene_django.forms.mutation import DjangoModelFormMutation
 
 from metadatax.acquisition.models import Deployment
 from metadatax.common.schema.mutations.contact import ContactInput
 from metadatax.data.schema.mutations.visual_observation import VisualObservationInput
+
 from ..nodes import DeploymentNode
 
 
@@ -32,7 +33,7 @@ class DeploymentInput(graphene.InputObjectType):
 class DeploymentForm(forms.ModelForm):
     class Meta:
         model = Deployment
-        fields = '__all__'
+        fields = "__all__"
         widgets = {
             "deployment_date": forms.DateTimeInput,
             "recovery_date": forms.DateTimeInput,

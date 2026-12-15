@@ -10,7 +10,7 @@ class AudioProperties(models.Model):
     sampling_frequency = models.IntegerField(
         validators=[MinValueValidator(0)],
         help_text="Sampling frequency of the audio file (in Hertz). "
-                  "If it is different from the channel sampling frequency, resampling has been performed.",
+        "If it is different from the channel sampling frequency, resampling has been performed.",
     )
     initial_timestamp = models.DateTimeField(
         help_text="Date and time of the audio file start (in UTC).",
@@ -25,5 +25,5 @@ class AudioProperties(models.Model):
         null=True,
         blank=True,
         help_text="Number of quantization bits used to represent each sample (in bits). "
-                  "If it is different from the channel sampling frequency, re-quantization has been performed.",
+        "If it is different from the channel sampling frequency, re-quantization has been performed.",
     )

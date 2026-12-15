@@ -1,8 +1,11 @@
 from django.contrib.contenttypes.models import ContentType
 from rest_framework import serializers
 
-from metadatax.data.models import FileFormat, File
-from metadatax.data.serializers import AudioPropertiesSerializer, DetectionPropertiesSerializer
+from metadatax.data.models import File, FileFormat
+from metadatax.data.serializers import (
+    AudioPropertiesSerializer,
+    DetectionPropertiesSerializer,
+)
 
 
 class FileSerializer(serializers.ModelSerializer):
@@ -10,13 +13,13 @@ class FileSerializer(serializers.ModelSerializer):
         slug_field="name", queryset=FileFormat.objects.all()
     )
     property = serializers.SerializerMethodField()
-    property_type = serializers.SlugRelatedField('model', queryset=ContentType.objects.all())
+    property_type = serializers.SlugRelatedField(
+        "model", queryset=ContentType.objects.all()
+    )
 
     class Meta:
         model = File
-        exclude = (
-            "property_id"
-        )
+        exclude = "property_id"
 
     def get_property(self, obj: File):
         """
@@ -27,8 +30,8 @@ class FileSerializer(serializers.ModelSerializer):
 
         # Map content types to their serializers
         serializer_map = {
-            'audioproperties': AudioPropertiesSerializer,
-            'detectionproperties': DetectionPropertiesSerializer,
+            "audioproperties": AudioPropertiesSerializer,
+            "detectionproperties": DetectionPropertiesSerializer,
         }
 
         model_name = obj.property_type.model
@@ -38,4 +41,4 @@ class FileSerializer(serializers.ModelSerializer):
             return serializer_class(obj.property).data
 
         # Fallback: return basic representation
-        return {'id': obj.property_id}
+        return {"id": obj.property_id}

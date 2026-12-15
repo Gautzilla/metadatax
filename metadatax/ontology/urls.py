@@ -1,10 +1,10 @@
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework import routers
 
 from metadatax.ontology.views import (
     LabelViewSet,
-    SourceViewSet,
     SoundViewSet,
+    SourceViewSet,
 )
 
 router = routers.DefaultRouter()

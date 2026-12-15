@@ -1,12 +1,16 @@
 import graphene
 from graphene_django.debug import DjangoDebug
 
-from metadatax.acquisition.schema import AcquisitionQuery, AcquisitionMutation
-from metadatax.bibliography.schema import BibliographyQuery, BibliographyTypeEnum, BibliographyStatusEnum
-from metadatax.common.schema import CommonQuery, RoleEnum, CommonMutation
-from metadatax.data.schema import DataQuery, DataMutation
-from metadatax.equipment.schema import EquipmentQuery, EquipmentMutation
-from metadatax.ontology.schema import OntologyQuery, OntologyMutation
+from metadatax.acquisition.schema import AcquisitionMutation, AcquisitionQuery
+from metadatax.bibliography.schema import (
+    BibliographyQuery,
+    BibliographyStatusEnum,
+    BibliographyTypeEnum,
+)
+from metadatax.common.schema import CommonMutation, CommonQuery, RoleEnum
+from metadatax.data.schema import DataMutation, DataQuery
+from metadatax.equipment.schema import EquipmentMutation, EquipmentQuery
+from metadatax.ontology.schema import OntologyMutation, OntologyQuery
 
 
 class Query(
@@ -27,13 +31,17 @@ class Mutation(
     OntologyMutation,
     EquipmentMutation,
     DataMutation,
-    graphene.ObjectType
+    graphene.ObjectType,
 ):
     debug = graphene.Field(DjangoDebug, name="_debug")
 
 
-schema = graphene.Schema(query=Query, mutation=Mutation, types=[
-    RoleEnum,
-    BibliographyTypeEnum,
-    BibliographyStatusEnum,
-])
+schema = graphene.Schema(
+    query=Query,
+    mutation=Mutation,
+    types=[
+        RoleEnum,
+        BibliographyTypeEnum,
+        BibliographyStatusEnum,
+    ],
+)

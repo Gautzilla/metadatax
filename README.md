@@ -45,7 +45,7 @@ uv run black admin meta_auth metadatax website
 2. Include the metadatax URLconf in your project urls.py like this::
 
 ```python
-  path("metadatax/", include("metadatax.urls")),
+(path("metadatax/", include("metadatax.urls")),)
 ```
 
 3. Run `python manage.py migrate` to create the models.

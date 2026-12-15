@@ -1,5 +1,3 @@
-from typing import Optional
-
 from django import forms
 from django.contrib.postgres.fields import ArrayField
 from django.contrib.postgres.forms import SimpleArrayField
@@ -136,7 +134,7 @@ class ByteField(ArrayField):
             return super().get_db_prep_value([*value], connection, prepared)
         return super().get_db_prep_value(value, connection, prepared)
 
-    def get_validate_data(self, value: [str]) -> (Optional[int], str):
+    def get_validate_data(self, value: [str]) -> (int | None, str):
         value, unit = value
         return (int(value) if value else value, unit)
 
@@ -213,20 +211,20 @@ class ByteFormField(SimpleArrayField):
     invalid_error_message = _("%(property)s did not validate:")
 
     def __init__(
-            self, base_field, *, delimiter=",", max_length=None, min_length=None, **kwargs
+        self, base_field, *, delimiter=",", max_length=None, min_length=None, **kwargs
     ):
         super().__init__(
             base_field,
             delimiter=delimiter,
             max_length=max_length,
             min_length=min_length,
-            **kwargs
+            **kwargs,
         )
         self.base_field.required = False
 
     def clean(self, value):
         value, unit = value
-        if value is None or value == '':
+        if value is None or value == "":
             return None
         return [int(value), unit]
 
@@ -234,7 +232,7 @@ class ByteFormField(SimpleArrayField):
         errors = []
         if value in self.empty_values:
             if self.required:
-                raise ValidationError(self.error_messages['required'], code='required')
+                raise ValidationError(self.error_messages["required"], code="required")
             return
 
         value, unit = value
@@ -269,7 +267,7 @@ class ByteFormField(SimpleArrayField):
         errors = []
         if value in self.empty_values:
             if self.required:
-                raise ValidationError(self.error_messages['required'], code='required')
+                raise ValidationError(self.error_messages["required"], code="required")
             return
 
         value, unit = value
@@ -315,16 +313,14 @@ class ByteWidget(MultiWidget):
         )
         super().__init__(_widgets, attrs)
 
-    def decompress(self, value: Optional[Byte]):
+    def decompress(self, value: Byte | None):
         if value:
             return [*value]
         else:
             return []
 
-    def format_value(self, value: Optional[Byte]):
+    def format_value(self, value: Byte | None):
         return self.decompress(value)
 
     def value_from_datadict(self, data, files, name):
         return super().value_from_datadict(data, files, name) or data
-
-

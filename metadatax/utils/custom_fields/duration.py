@@ -1,5 +1,4 @@
 from datetime import timedelta
-from typing import Optional
 
 from django.db import models
 from django.forms import MultiWidget
@@ -8,7 +7,7 @@ from django.utils.translation import gettext_lazy
 from durationwidget.widgets import LabeledNumberInput
 
 
-def duration_to_year_month_day(duration: Optional[timedelta]) -> (int, int, int):
+def duration_to_year_month_day(duration: timedelta | None) -> (int, int, int):
     if duration is None:
         return 0, 0, 0
     years = duration.days // 30 // 12
@@ -17,7 +16,7 @@ def duration_to_year_month_day(duration: Optional[timedelta]) -> (int, int, int)
     return years, months, days
 
 
-def duration_to_readable_year_month_day(duration: Optional[timedelta]) -> str:
+def duration_to_readable_year_month_day(duration: timedelta | None) -> str:
     if duration is None:
         return "-"
     years, months, days = duration_to_year_month_day(duration)
@@ -46,11 +45,17 @@ class DurationWidget(MultiWidget):
         self.show_months = True
         self.show_days = True
         _widgets = []
-        _widgets.append(LabeledNumberInput(label=gettext_lazy("Years"), type="years")),
-        _widgets.append(
-            LabeledNumberInput(label=gettext_lazy("Months"), type="months")
-        ),
-        _widgets.append(LabeledNumberInput(label=gettext_lazy("Days"), type="days")),
+        (
+            _widgets.append(
+                LabeledNumberInput(label=gettext_lazy("Years"), type="years")
+            ),
+        )
+        (
+            _widgets.append(
+                LabeledNumberInput(label=gettext_lazy("Months"), type="months")
+            ),
+        )
+        (_widgets.append(LabeledNumberInput(label=gettext_lazy("Days"), type="days")),)
         super().__init__(_widgets, attrs)
 
     def decompress(self, value):
@@ -62,9 +67,7 @@ class DurationWidget(MultiWidget):
 
     def value_from_datadict(self, data, files, name):
         data_list = {
-            widget.type: widget.value_from_datadict(
-                data, files, name + "_{0}".format(i)
-            )
+            widget.type: widget.value_from_datadict(data, files, name + f"_{i}")
             for i, widget in enumerate(self.widgets)
         }
         for key, val in data_list.items():

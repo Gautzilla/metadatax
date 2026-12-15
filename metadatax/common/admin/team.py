@@ -20,6 +20,4 @@ class TeamAdmin(ExtendedModelAdmin):
         "mail",
         "website",
     ]
-    list_filter = [
-        "institution"
-    ]
+    list_filter = ["institution"]

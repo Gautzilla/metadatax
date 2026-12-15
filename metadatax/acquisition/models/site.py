@@ -17,8 +17,8 @@ class Site(models.Model):
     name = models.CharField(
         max_length=255,
         help_text="Name of the platform conceptual location. "
-                  "A site may group together several platforms in relatively close proximity, "
-                  "or describes a location where regular deployments are carried out.",
+        "A site may group together several platforms in relatively close proximity, "
+        "or describes a location where regular deployments are carried out.",
     )
     """Name of the generic location"""
     project = models.ForeignKey(

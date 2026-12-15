@@ -1,11 +1,16 @@
 import graphene
+from django_sidekit.schema.fields import ByIdField
 from graphene import ObjectType, relay
 from graphene_django_pagination import DjangoPaginationConnectionField
-from django_sidekit.schema.fields import ByIdField
 
-from .nodes import *
-from .unions import FileUnionConnection, FileUnion
 from ..models import AudioFile, DetectionFile
+from .nodes import (
+    AudioFileNode,
+    DetectionFileNode,
+    FileFormatNode,
+    VisualObservationNode,
+)
+from .unions import FileUnion, FileUnionConnection
 
 
 class DataQuery(ObjectType):

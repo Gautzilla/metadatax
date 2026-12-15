@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("equipment", "0015_alter_equipmentmodelspecification_specification_type"),
     ]

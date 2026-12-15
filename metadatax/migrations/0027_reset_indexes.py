@@ -4,7 +4,6 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("metadatax", "0026_auto_20250723_1740"),
     ]
@@ -22,7 +21,7 @@ class Migration(migrations.Migration):
             SELECT setval('metadatax_acquisition_channelconfigurationrecorderspecif_id_seq', (SELECT max(id) from metadatax_acquisition_channelconfigurationrecorderspecification));
             SELECT setval('metadatax_acquisition_project_contacts_id_seq', (SELECT max(id) from metadatax_acquisition_project_contacts));
             SELECT setval('metadatax_acquisition_deploymentmobileposition_id_seq', (SELECT max(id) from metadatax_acquisition_deploymentmobileposition));
-            
+
             -- Data
             SELECT setval('metadatax_data_file_id_seq', (SELECT max(id) from metadatax_data_file));
             SELECT setval('metadatax_data_audioproperties_id_seq', (SELECT max(id) from metadatax_data_audioproperties));

@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("metadatax", "0003_alter_deployment_project_alter_deployment_provider"),
     ]

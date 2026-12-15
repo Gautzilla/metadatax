@@ -2,6 +2,7 @@ from django.contrib import admin
 from django_sidekit.admin import ExtendedModelAdmin
 
 from metadatax.bibliography.models import Article, BibliographyType, Software
+
 from .__form__ import BibliographyForm
 from .inlines import AuthorInline
 
@@ -28,15 +29,7 @@ class SoftwareAdmin(ExtendedModelAdmin):
     fieldsets = [
         (
             None,
-            {
-                "fields": [
-                    "title",
-                    "publication_place",
-                    "repository_url",
-                    "doi",
-                    "tags"
-                ]
-            },
+            {"fields": ["title", "publication_place", "repository_url", "doi", "tags"]},
         ),
         (
             "Publication",
@@ -49,13 +42,13 @@ class SoftwareAdmin(ExtendedModelAdmin):
         ),
     ]
 
-    @admin.display(description='Tags')
+    @admin.display(description="Tags")
     def show_tags(self, obj: Article):
         return self.list_queryset(obj.tags)
 
     def get_form(self, request, obj=None, change=False, **kwargs):
         form = super().get_form(request, obj, change, **kwargs)
-        form.base_fields['publication_place'].required = True
+        form.base_fields["publication_place"].required = True
         return form
 
     def save_model(self, request, obj: Article, form, change):

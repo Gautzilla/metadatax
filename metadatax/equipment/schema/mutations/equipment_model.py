@@ -3,20 +3,28 @@ from django import forms
 from django.contrib.contenttypes.models import ContentType
 from django.db import transaction
 from graphene_django.types import ErrorType
-from metadatax.equipment.forms import AcousticDetectorSpecificationForm, RecorderSpecificationForm, \
-    HydrophoneSpecificationForm, \
-    StorageSpecificationForm
+
+from metadatax.equipment.forms import (
+    AcousticDetectorSpecificationForm,
+    HydrophoneSpecificationForm,
+    RecorderSpecificationForm,
+    StorageSpecificationForm,
+)
 from metadatax.equipment.models import EquipmentModel, EquipmentModelSpecification
 
-from .specifications import AcousticDetectorSpecificationInput, RecorderSpecificationInput, \
-    HydrophoneSpecificationInput, StorageSpecificationInput
 from ..nodes import EquipmentModelNode
+from .specifications import (
+    AcousticDetectorSpecificationInput,
+    HydrophoneSpecificationInput,
+    RecorderSpecificationInput,
+    StorageSpecificationInput,
+)
 
 
 class EquipmentModelForm(forms.ModelForm):
     class Meta:
         model = EquipmentModel
-        fields = '__all__'
+        fields = "__all__"
 
 
 class EquipmentModelInput(graphene.InputObjectType):
@@ -45,7 +53,9 @@ class CreateEquipmentModel(graphene.Mutation):
     @classmethod
     @transaction.atomic
     def mutate(cls, root, info, input):
-        acoustic_detector_specification_data = input.pop("acoustic_detector_specification", None)
+        acoustic_detector_specification_data = input.pop(
+            "acoustic_detector_specification", None
+        )
         recorder_specification_data = input.pop("recorder_specification", None)
         hydrophone_specification_data = input.pop("hydrophone_specification", None)
         storage_specification_data = input.pop("storage_specification", None)
@@ -64,41 +74,72 @@ class CreateEquipmentModel(graphene.Mutation):
         errors = []
 
         if acoustic_detector_specification_data is not None:
-            spec_form = AcousticDetectorSpecificationForm(data=dict(acoustic_detector_specification_data))
+            spec_form = AcousticDetectorSpecificationForm(
+                data=dict(acoustic_detector_specification_data)
+            )
             if spec_form.is_valid():
                 specs.append(spec_form.save())
             else:
                 for field, messages in spec_form.errors.items():
-                    errors.append(ErrorType(field=f"acoustic_detector_specification-{field}", messages=messages))
+                    errors.append(
+                        ErrorType(
+                            field=f"acoustic_detector_specification-{field}",
+                            messages=messages,
+                        )
+                    )
 
         if recorder_specification_data is not None:
-            recorder_specification_data['storage_maximum_capacity_0'] = recorder_specification_data.pop("storage_maximum_capacity_amount", None)
-            recorder_specification_data['storage_maximum_capacity_1'] = recorder_specification_data.pop("storage_maximum_capacity_unit", None)
-            spec_form = RecorderSpecificationForm(data=dict(recorder_specification_data))
+            recorder_specification_data["storage_maximum_capacity_0"] = (
+                recorder_specification_data.pop("storage_maximum_capacity_amount", None)
+            )
+            recorder_specification_data["storage_maximum_capacity_1"] = (
+                recorder_specification_data.pop("storage_maximum_capacity_unit", None)
+            )
+            spec_form = RecorderSpecificationForm(
+                data=dict(recorder_specification_data)
+            )
 
             if spec_form.is_valid():
                 specs.append(spec_form.save())
             else:
                 for field, messages in spec_form.errors.items():
-                    errors.append(ErrorType(field=f"recorder_specification-{field}", messages=messages))
+                    errors.append(
+                        ErrorType(
+                            field=f"recorder_specification-{field}", messages=messages
+                        )
+                    )
 
         if hydrophone_specification_data is not None:
-            spec_form = HydrophoneSpecificationForm(data=dict(hydrophone_specification_data))
+            spec_form = HydrophoneSpecificationForm(
+                data=dict(hydrophone_specification_data)
+            )
             if spec_form.is_valid():
                 specs.append(spec_form.save())
             else:
                 for field, messages in spec_form.errors.items():
-                    errors.append(ErrorType(field=f"hydrophone_specification-{field}", messages=messages))
+                    errors.append(
+                        ErrorType(
+                            field=f"hydrophone_specification-{field}", messages=messages
+                        )
+                    )
 
         if storage_specification_data is not None:
-            storage_specification_data['capacity_0'] = storage_specification_data.pop("capacity_amount", None)
-            storage_specification_data['capacity_1'] = storage_specification_data.pop("capacity_unit", None)
+            storage_specification_data["capacity_0"] = storage_specification_data.pop(
+                "capacity_amount", None
+            )
+            storage_specification_data["capacity_1"] = storage_specification_data.pop(
+                "capacity_unit", None
+            )
             spec_form = StorageSpecificationForm(data=dict(storage_specification_data))
             if spec_form.is_valid():
                 specs.append(spec_form.save())
             else:
                 for field, messages in spec_form.errors.items():
-                    errors.append(ErrorType(field=f"storage_specification-{field}", messages=messages))
+                    errors.append(
+                        ErrorType(
+                            field=f"storage_specification-{field}", messages=messages
+                        )
+                    )
 
         if len(errors) > 0:
             model.delete()

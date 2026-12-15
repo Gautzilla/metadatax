@@ -1,11 +1,12 @@
 import graphene
+import graphene_django_optimizer
 from django_sidekit.schema.types import ExtendedNode
 from graphene import String
-import graphene_django_optimizer
 
 from metadatax.common.schema import InstitutionNode
 from metadatax.common.schema.unions import ContactUnion
 from metadatax.equipment.models import Platform
+
 from .platform_type import PlatformTypeNode
 
 

@@ -4,10 +4,11 @@ from django.forms import widgets
 from django.utils.safestring import mark_safe
 from django_sidekit.admin import ExtendedModelAdmin
 
-from metadatax.acquisition.models import Project, Financing
+from metadatax.acquisition.models import Financing, Project
 from metadatax.acquisition.serializers import ProjectExportSerializer
 from metadatax.common.models import Accessibility
-from .inlines import CampaignInline, SiteInline, ProjectContactInline
+
+from .inlines import CampaignInline, ProjectContactInline, SiteInline
 
 
 class ProjectForm(forms.ModelForm):
@@ -15,7 +16,9 @@ class ProjectForm(forms.ModelForm):
         widget=widgets.RadioSelect(choices=Accessibility.choices)
     )
 
-    financing = forms.CharField(required=False, widget=widgets.RadioSelect(choices=Financing.choices))
+    financing = forms.CharField(
+        required=False, widget=widgets.RadioSelect(choices=Financing.choices)
+    )
 
     class Meta:
         model = Project
@@ -25,7 +28,10 @@ class ProjectForm(forms.ModelForm):
 @admin.register(Project)
 class ProjectAdmin(ExtendedModelAdmin):
     """Project presentation in DjangoAdmin"""
-    actions = ["export",]
+
+    actions = [
+        "export",
+    ]
 
     serializer = ProjectExportSerializer
     form = ProjectForm

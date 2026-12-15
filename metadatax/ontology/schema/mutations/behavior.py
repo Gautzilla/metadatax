@@ -7,7 +7,7 @@ from metadatax.ontology.models import Behavior
 class BehaviorForm(forms.ModelForm):
     class Meta:
         model = Behavior
-        fields = '__all__'
+        fields = "__all__"
 
 
 class BehaviorMutation(ExtendedModelFormMutation):

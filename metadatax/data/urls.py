@@ -1,7 +1,7 @@
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework import routers
 
-from metadatax.data.views import FileViewSet, AudioFileViewSet, DetectionFileViewSet
+from metadatax.data.views import AudioFileViewSet, DetectionFileViewSet, FileViewSet
 
 router = routers.DefaultRouter()
 router.register(r"file", FileViewSet, basename="file")

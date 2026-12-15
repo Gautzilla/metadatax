@@ -1,13 +1,17 @@
-from django import forms
 import graphene
+from django import forms
 
-from metadatax.acquisition.models.channel_configuration_specifications import ChannelConfigurationDetectorSpecification
+from metadatax.acquisition.models.channel_configuration_specifications import (
+    ChannelConfigurationDetectorSpecification,
+)
 
 
 class ChannelConfigurationDetectorSpecificationInput(graphene.InputObjectType):
     detector = graphene.ID(required=True)
     output_formats = graphene.List(graphene.ID, required=True)
-    labels = graphene.List(graphene.ID, required=True)  # TODO: check labels are in detector detected labels
+    labels = graphene.List(
+        graphene.ID, required=True
+    )  # TODO: check labels are in detector detected labels
 
     min_frequency = graphene.Int(required=False)
     max_frequency = graphene.Int(required=False)
@@ -18,4 +22,4 @@ class ChannelConfigurationDetectorSpecificationInput(graphene.InputObjectType):
 class ChannelConfigurationDetectorSpecificationForm(forms.ModelForm):
     class Meta:
         model = ChannelConfigurationDetectorSpecification
-        fields = '__all__'
+        fields = "__all__"

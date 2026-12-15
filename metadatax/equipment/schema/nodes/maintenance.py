@@ -1,8 +1,9 @@
 import graphene
 from django_sidekit.schema.types import ExtendedNode
 
-from metadatax.common.schema import PersonNode, InstitutionNode
+from metadatax.common.schema import InstitutionNode, PersonNode
 from metadatax.equipment.models import Maintenance
+
 from .maintenance_type import MaintenanceTypeNode
 
 

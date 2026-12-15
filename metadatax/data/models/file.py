@@ -1,9 +1,11 @@
 """Acquisition models for metadata app"""
+
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 from django.db import models
 
 from metadatax.common.models import Accessibility
+
 from .file_format import FileFormat
 
 
@@ -41,8 +43,8 @@ class File(models.Model):
         null=True,
         default=Accessibility.REQUEST,
         help_text="Accessibility level of the data."
-                  " If the availability is not sure or non-uniform within the audio file, "
-                  "the default value is upon request.",
+        " If the availability is not sure or non-uniform within the audio file, "
+        "the default value is upon request.",
     )
 
     property_type = models.ForeignKey(

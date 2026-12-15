@@ -5,6 +5,7 @@ from django.db import models
 from metadatax.common.models import ContactRelation
 from metadatax.equipment.models import Platform
 from metadatax.utils import custom_fields
+
 from .campaign import Campaign
 from .project import Project
 from .site import Site
@@ -50,8 +51,8 @@ class Deployment(models.Model):
         blank=True,
         null=True,
         help_text="Conceptual location. "
-                  "A site may group together several platforms in relatively close proximity, "
-                  "or describes a location where regular deployments are carried out.",
+        "A site may group together several platforms in relatively close proximity, "
+        "or describes a location where regular deployments are carried out.",
     )
     campaign = models.ForeignKey(
         to=Campaign,

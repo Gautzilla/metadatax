@@ -1,9 +1,10 @@
 from django.contrib.contenttypes.models import ContentType
 from django.db import models
-from django.db.models import QuerySet, Q
+from django.db.models import Q, QuerySet
 
-from metadatax.utils import custom_fields
 from metadatax.common.models import Tag
+from metadatax.utils import custom_fields
+
 from .__enums__ import BibliographyStatus, BibliographyType
 
 
@@ -11,12 +12,14 @@ class Bibliography(models.Model):
     """Bibliography model"""
 
     class Meta:
-        db_table = 'mx_bibliography_bibliography'
+        db_table = "mx_bibliography_bibliography"
         verbose_name_plural = "Bibliography"
         constraints = [
             models.CheckConstraint(
                 name="Published bibliography has a publication date",
-                condition=(Q(status="P", publication_date__isnull=False) | ~Q(status="P")),
+                condition=(
+                    Q(status="P", publication_date__isnull=False) | ~Q(status="P")
+                ),
             ),
         ]
 

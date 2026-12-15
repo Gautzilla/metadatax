@@ -2,6 +2,7 @@ from django.db import models
 from django_sidekit.models.constraints import NoSelfParentConstraint
 
 from metadatax.bibliography.models import Bibliography
+
 from .__enums__ import LabelDisplay
 
 

@@ -8,7 +8,9 @@ from metadatax.acquisition.serializers import ProjectSerializer
 class ProjectViewSet(
     mixins.CreateModelMixin, mixins.UpdateModelMixin, viewsets.ReadOnlyModelViewSet
 ):
-    queryset = Project.objects.select_related("project_type",).prefetch_related(
+    queryset = Project.objects.select_related(
+        "project_type",
+    ).prefetch_related(
         "contacts",
         "contacts__contact",
         "contacts__institution",

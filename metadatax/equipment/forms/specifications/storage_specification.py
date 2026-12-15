@@ -6,4 +6,4 @@ from metadatax.equipment.models import StorageSpecification
 class StorageSpecificationForm(forms.ModelForm):
     class Meta:
         model = StorageSpecification
-        fields = '__all__'
+        fields = "__all__"

@@ -6,4 +6,4 @@ from metadatax.equipment.models import AcousticDetectorSpecification
 class AcousticDetectorSpecificationForm(forms.ModelForm):
     class Meta:
         model = AcousticDetectorSpecification
-        fields = '__all__'
+        fields = "__all__"

@@ -4,18 +4,17 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('data', '0003_clean'),
+        ("data", "0003_clean"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='audioproperties',
-            options={'verbose_name_plural': 'Audio Properties'},
+            name="audioproperties",
+            options={"verbose_name_plural": "Audio Properties"},
         ),
         migrations.AlterModelOptions(
-            name='detectionproperties',
-            options={'verbose_name_plural': 'DetectionProperties'},
+            name="detectionproperties",
+            options={"verbose_name_plural": "DetectionProperties"},
         ),
     ]

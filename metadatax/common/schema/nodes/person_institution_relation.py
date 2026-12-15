@@ -2,6 +2,7 @@ import graphene
 from django_sidekit.schema.types import ExtendedNode
 
 from metadatax.common.models import PersonInstitutionRelation
+
 from .institution import InstitutionNode
 from .team import TeamNode
 
@@ -13,5 +14,4 @@ class PersonInstitutionRelationNode(ExtendedNode):
     class Meta:
         model = PersonInstitutionRelation
         fields = "__all__"
-        filter_fields = {
-        }
+        filter_fields = {}

@@ -1,13 +1,16 @@
 from django.db import models
 
-from .properties import DetectionProperties
 from .file import File
+from .properties import DetectionProperties
 
 
 class DetectionFileManager(models.Manager):
-
     def get_queryset(self):
-        return super().get_queryset().filter(property_type__model="DetectionProperties".lower())
+        return (
+            super()
+            .get_queryset()
+            .filter(property_type__model="DetectionProperties".lower())
+        )
 
 
 class DetectionFile(File):

@@ -1,12 +1,10 @@
 from graphene import ObjectType
 
 from .behavior import BehaviorMutation
-from .source import PostSourceMutation, DeleteSourceMutation
-from .sound import PostSoundMutation, DeleteSoundMutation
+from .sound import DeleteSoundMutation, PostSoundMutation
+from .source import DeleteSourceMutation, PostSourceMutation
 
-__all__ = [
-    'OntologyMutation'
-]
+__all__ = ["OntologyMutation"]
 
 
 class OntologyMutation(ObjectType):

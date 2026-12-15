@@ -42,15 +42,15 @@ class VisualObservationAdmin(ExtendedModelAdmin):
 
     @admin.display(description="Count")
     def count(self, obj: VisualObservation):
-        return admin_display_min_max(obj, 'count_min', 'count_max')
+        return admin_display_min_max(obj, "count_min", "count_max")
 
     @admin.display(description="Start distance")
     def start_distance(self, obj: VisualObservation):
-        return admin_display_min_max(obj, 'start_distance_min', 'start_distance_max')
+        return admin_display_min_max(obj, "start_distance_min", "start_distance_max")
 
     @admin.display(description="End distance")
     def end_distance(self, obj: VisualObservation):
-        return admin_display_min_max(obj, 'end_distance_min', 'end_distance_max')
+        return admin_display_min_max(obj, "end_distance_min", "end_distance_max")
 
     @admin.display(description="Behaviors")
     def display_behaviors(self, obj: VisualObservation):

@@ -4,32 +4,29 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('data', '0005_refacto'),
+        ("data", "0005_refacto"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='AudioFile',
-            fields=[
-            ],
+            name="AudioFile",
+            fields=[],
             options={
-                'proxy': True,
-                'indexes': [],
-                'constraints': [],
+                "proxy": True,
+                "indexes": [],
+                "constraints": [],
             },
-            bases=('data.file',),
+            bases=("data.file",),
         ),
         migrations.CreateModel(
-            name='DetectionFile',
-            fields=[
-            ],
+            name="DetectionFile",
+            fields=[],
             options={
-                'proxy': True,
-                'indexes': [],
-                'constraints': [],
+                "proxy": True,
+                "indexes": [],
+                "constraints": [],
             },
-            bases=('data.file',),
+            bases=("data.file",),
         ),
     ]

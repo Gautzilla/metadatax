@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
-from metadatax.data.models import FileFormat, AudioFile
+from metadatax.data.models import AudioFile, FileFormat
+
 from .audio_properties import AudioPropertiesSerializer
 
 

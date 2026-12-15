@@ -1,9 +1,9 @@
 from graphene import ObjectType
 
-from .platform_type import PlatformTypeMutation
-from .platform import PlatformMutation
 from .equipment import EquipmentMutation as _EquipmentMutation
 from .equipment_model import CreateEquipmentModel
+from .platform import PlatformMutation
+from .platform_type import PlatformTypeMutation
 
 
 class EquipmentMutation(ObjectType):

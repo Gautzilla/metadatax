@@ -19,13 +19,13 @@ class MaintenanceType(models.Model):
         unique=True,
         null=True,
         blank=True,
-        help_text='Name of the maintenance type',
+        help_text="Name of the maintenance type",
     )
 
     description = models.TextField(
         blank=True,
         null=True,
-        help_text='Description of this type of maintenance',
+        help_text="Description of this type of maintenance",
     )
     interval = custom_fields.DurationField(
         blank=True,

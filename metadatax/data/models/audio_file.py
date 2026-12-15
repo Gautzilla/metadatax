@@ -1,13 +1,16 @@
 from django.db import models
 
-from .properties import AudioProperties
 from .file import File
+from .properties import AudioProperties
 
 
 class AudioFileManager(models.Manager):
-
     def get_queryset(self):
-        return super().get_queryset().filter(property_type__model="AudioProperties".lower())
+        return (
+            super()
+            .get_queryset()
+            .filter(property_type__model="AudioProperties".lower())
+        )
 
 
 class AudioFile(File):

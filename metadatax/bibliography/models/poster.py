@@ -1,12 +1,11 @@
 from django.db import models
 
 from . import Bibliography
-from .conference import Conference
 from .__enums__ import BibliographyType
+from .conference import Conference
 
 
 class PosterManager(models.Manager):
-
     def get_queryset(self):
         return super().get_queryset().filter(type=BibliographyType.POSTER)
 

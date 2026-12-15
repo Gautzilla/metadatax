@@ -1,5 +1,3 @@
-import datetime
-
 import graphene
 from django.db import transaction
 from graphene_django.types import ErrorType
@@ -7,7 +5,8 @@ from graphene_django.types import ErrorType
 from metadatax.acquisition.models import Site
 from metadatax.common.schema.mutations import ContactMutation
 from metadatax.data.schema.mutations.visual_observation import VisualObservationForm
-from .channel_configuration import ChannelConfigurationInput, ChannelConfigurationForm
+
+from .channel_configuration import ChannelConfigurationForm, ChannelConfigurationInput
 from .deployment import DeploymentForm
 from .detector_specification import ChannelConfigurationDetectorSpecificationForm
 from .recorder_specification import ChannelConfigurationRecorderSpecificationForm
@@ -27,7 +26,7 @@ class ImportShortAcquisition(graphene.Mutation):
         sid = transaction.savepoint()
         errors = []
 
-        for index in range(0, len(input_data)):
+        for index in range(len(input_data)):
             can_save_full_data = True
             data = input_data[index]
             deployment_data = data.pop("deployment")
@@ -49,7 +48,7 @@ class ImportShortAcquisition(graphene.Mutation):
             contacts_data = deployment_data.pop("contacts", None)
             if contacts_data:
                 contacts = []
-                for k in range(0, len(contacts_data)):
+                for k in range(len(contacts_data)):
                     d = contacts_data[k]
                     d_mutation = ContactMutation()
                     d_payload = d_mutation.mutate(None, info=info, input=d)
@@ -80,7 +79,7 @@ class ImportShortAcquisition(graphene.Mutation):
                     )
 
             if visual_observations_data:
-                for k in range(0, len(visual_observations_data)):
+                for k in range(len(visual_observations_data)):
                     d = visual_observations_data[k]
                     d["deployment"] = data["deployment"]
                     visual_observations_form = VisualObservationForm(data=d)
@@ -104,9 +103,9 @@ class ImportShortAcquisition(graphene.Mutation):
                     )
                 )
                 if recorder_specification_form.is_valid():
-                    data[
-                        "recorder_specification"
-                    ] = recorder_specification_form.save().id
+                    data["recorder_specification"] = (
+                        recorder_specification_form.save().id
+                    )
                 else:
                     can_save_full_data = False
                     for field, messages in recorder_specification_form.errors.items():
@@ -125,9 +124,9 @@ class ImportShortAcquisition(graphene.Mutation):
                     )
                 )
                 if detector_specification_form.is_valid():
-                    data[
-                        "detector_specification"
-                    ] = detector_specification_form.save().id
+                    data["detector_specification"] = (
+                        detector_specification_form.save().id
+                    )
                 else:
                     can_save_full_data = False
                     for field, messages in detector_specification_form.errors.items():

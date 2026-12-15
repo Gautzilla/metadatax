@@ -2,7 +2,7 @@ from django_sidekit.schema.fields import ByIdField
 from graphene import ObjectType
 from graphene_django_pagination import DjangoPaginationConnectionField
 
-from .nodes import *
+from .nodes import InstitutionNode, PersonNode, TeamNode
 
 
 class CommonQuery(ObjectType):

@@ -1,7 +1,7 @@
 from django.db import models
 
 from metadatax.acquisition.models.deployment import Deployment
-from metadatax.ontology.models import Source, Behavior
+from metadatax.ontology.models import Behavior, Source
 from metadatax.utils import custom_fields
 
 
@@ -38,23 +38,34 @@ class VisualObservation(models.Model):
         blank=True, null=True, help_text="Maximal number of source observed."
     )
     start_distance_min = models.IntegerField(
-        blank=True, null=True, help_text="Minimal distance at the start of the observation."
+        blank=True,
+        null=True,
+        help_text="Minimal distance at the start of the observation.",
     )
     start_distance_max = models.IntegerField(
-        blank=True, null=True, help_text="Maximal distance at the start of the observation."
+        blank=True,
+        null=True,
+        help_text="Maximal distance at the start of the observation.",
     )
     end_distance_min = models.IntegerField(
-        blank=True, null=True, help_text="Minimal distance at the end of the observation."
+        blank=True,
+        null=True,
+        help_text="Minimal distance at the end of the observation.",
     )
     end_distance_max = models.IntegerField(
-        blank=True, null=True, help_text="Maximal distance at the end of the observation."
+        blank=True,
+        null=True,
+        help_text="Maximal distance at the end of the observation.",
     )
     young_presence = models.BooleanField(
-        blank=True, null=True, help_text="Young animals presence during the observation."
+        blank=True,
+        null=True,
+        help_text="Young animals presence during the observation.",
     )
     other_human_activity_presence = models.BooleanField(
-        blank=True, null=True,
-        help_text="Human activity presence during the observation (excluding the observation process)."
+        blank=True,
+        null=True,
+        help_text="Human activity presence during the observation (excluding the observation process).",
     )
     behaviors = models.ManyToManyField(
         to=Behavior,

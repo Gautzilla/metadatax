@@ -3,8 +3,8 @@ from django.db.models import QuerySet
 from django_sidekit.schema.types import ExtendedNode
 
 from metadatax.common.schema import PersonNode
-from metadatax.data.models import VisualObservation, Behavior
-from metadatax.ontology.schema import SourceNode, BehaviorNode
+from metadatax.data.models import Behavior, VisualObservation
+from metadatax.ontology.schema import BehaviorNode, SourceNode
 
 
 class VisualObservationNode(ExtendedNode):
@@ -13,9 +13,8 @@ class VisualObservationNode(ExtendedNode):
 
     class Meta:
         model = VisualObservation
-        fields = '__all__'
-        filter_fields = {
-        }
+        fields = "__all__"
+        filter_fields = {}
 
     behaviors = graphene.List(BehaviorNode)
 

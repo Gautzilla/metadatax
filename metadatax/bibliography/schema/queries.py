@@ -1,11 +1,12 @@
 import graphene
+from django_sidekit.schema.fields import ByIdField
 from graphene import ObjectType, relay
 from graphene_django_pagination import DjangoPaginationConnectionField
-from django_sidekit.schema.fields import ByIdField
 
-from metadatax.bibliography.models import Article, Software, Conference, Poster
-from .unions import BibliographyUnionConnection, BibliographyUnion
-from .nodes import *
+from metadatax.bibliography.models import Article, Conference, Poster, Software
+
+from .nodes import ArticleNode, AuthorNode, ConferenceNode, PosterNode, SoftwareNode
+from .unions import BibliographyUnion, BibliographyUnionConnection
 
 
 class BibliographyQuery(ObjectType):
@@ -28,7 +29,9 @@ class BibliographyQuery(ObjectType):
 
     # Bibliography
     all_bibliography = relay.ConnectionField(BibliographyUnionConnection)
-    bibliography_by_id = graphene.Field(BibliographyUnion, id=graphene.ID(required=True))
+    bibliography_by_id = graphene.Field(
+        BibliographyUnion, id=graphene.ID(required=True)
+    )
 
     def resolve_all_bibliography(self, info, **kwargs):
         data = []
@@ -43,6 +46,11 @@ class BibliographyQuery(ObjectType):
         return data
 
     def resolve_bibliography_by_id(self, info, id: int, **kwargs):
-        for qs in [Article.objects.all(), Software.objects.all(), Conference.objects.all(), Poster.objects.all()]:
+        for qs in [
+            Article.objects.all(),
+            Software.objects.all(),
+            Conference.objects.all(),
+            Poster.objects.all(),
+        ]:
             if qs.filter(pk=id).exists():
                 return qs.get(pk=id)

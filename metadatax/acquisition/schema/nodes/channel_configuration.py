@@ -3,8 +3,11 @@ from django_sidekit.schema.types import ExtendedNode
 
 from metadatax.acquisition.models import ChannelConfiguration
 from metadatax.equipment.schema import EquipmentNode
-from .channel_configuration_specifications import ChannelConfigurationDetectorSpecificationNode, \
-    ChannelConfigurationRecorderSpecificationNode
+
+from .channel_configuration_specifications import (
+    ChannelConfigurationDetectorSpecificationNode,
+    ChannelConfigurationRecorderSpecificationNode,
+)
 
 
 class ChannelConfigurationNode(ExtendedNode):

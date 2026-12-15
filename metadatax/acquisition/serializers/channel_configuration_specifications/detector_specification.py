@@ -1,6 +1,8 @@
 from rest_framework import serializers
 
-from metadatax.acquisition.models.channel_configuration_specifications import ChannelConfigurationDetectorSpecification
+from metadatax.acquisition.models.channel_configuration_specifications import (
+    ChannelConfigurationDetectorSpecification,
+)
 from metadatax.data.models import FileFormat
 from metadatax.equipment.serializers import EquipmentSerializer
 from metadatax.ontology.serializers import LabelSerializer

@@ -4,20 +4,17 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-    dependencies = [
-        ('common', '0006_clean'),
-        ('metadatax', '0027_reset_indexes')
-    ]
+    dependencies = [("common", "0006_clean"), ("metadatax", "0027_reset_indexes")]
 
     operations = [
         migrations.AlterField(
-            model_name='institution',
-            name='city',
+            model_name="institution",
+            name="city",
             field=models.CharField(blank=True, max_length=100, null=True),
         ),
         migrations.AlterField(
-            model_name='institution',
-            name='country',
+            model_name="institution",
+            name="country",
             field=models.CharField(blank=True, max_length=100, null=True),
         ),
     ]

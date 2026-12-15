@@ -2,8 +2,9 @@ import datetime
 
 from django.db import models
 
-from metadatax.common.models import Person, Institution
+from metadatax.common.models import Institution, Person
 from metadatax.utils import custom_fields
+
 from .equipment import Equipment
 from .maintenance_type import MaintenanceType
 from .platform import Platform
@@ -17,7 +18,7 @@ class Maintenance(models.Model):
             models.CheckConstraint(
                 name="maintenance_concern_platform_or_equipment",
                 condition=models.Q(platform__isnull=False, equipment__isnull=True)
-                          | models.Q(platform__isnull=True, equipment__isnull=False),
+                | models.Q(platform__isnull=True, equipment__isnull=False),
             )
         ]
 

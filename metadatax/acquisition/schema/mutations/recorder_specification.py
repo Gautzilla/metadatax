@@ -1,10 +1,15 @@
-from django import forms
 import graphene
+from django import forms
 from graphene import Field
 from graphene_django.forms.mutation import DjangoModelFormMutation
 
-from metadatax.acquisition.models.channel_configuration_specifications import ChannelConfigurationRecorderSpecification
-from ..nodes.channel_configuration_specifications import ChannelConfigurationRecorderSpecificationNode
+from metadatax.acquisition.models.channel_configuration_specifications import (
+    ChannelConfigurationRecorderSpecification,
+)
+
+from ..nodes.channel_configuration_specifications import (
+    ChannelConfigurationRecorderSpecificationNode,
+)
 
 
 class ChannelConfigurationRecorderSpecificationInput(graphene.InputObjectType):
@@ -20,7 +25,7 @@ class ChannelConfigurationRecorderSpecificationInput(graphene.InputObjectType):
 class ChannelConfigurationRecorderSpecificationForm(forms.ModelForm):
     class Meta:
         model = ChannelConfigurationRecorderSpecification
-        fields = '__all__'
+        fields = "__all__"
 
 
 class ChannelConfigurationRecorderSpecificationMutation(DjangoModelFormMutation):

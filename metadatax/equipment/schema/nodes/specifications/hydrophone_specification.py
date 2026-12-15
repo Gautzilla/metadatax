@@ -1,6 +1,7 @@
 from django_sidekit.schema.types import ExtendedNode
 
 from metadatax.equipment.models import HydrophoneSpecification
+
 from ...enums import HydrophoneDirectivityEnum
 
 

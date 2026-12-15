@@ -20,7 +20,4 @@ class EquipmentModelNode(ExtendedNode):
     specifications = graphene.List(EquipmentSpecificationUnion)
 
     def resolve_specifications(self: EquipmentModel, info):
-        return [
-            s.specification
-            for s in self.specification_relations.all()
-        ]
+        return [s.specification for s in self.specification_relations.all()]

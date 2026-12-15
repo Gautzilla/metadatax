@@ -14,6 +14,6 @@ class ProjectContactInline(admin.TabularInline):
     model = Project.contacts.through
     extra = 0
     min_num = 1
-    verbose_name = 'Contact'
-    verbose_name_plural = 'Contacts'
+    verbose_name = "Contact"
+    verbose_name_plural = "Contacts"
     form = ProjectContactForm

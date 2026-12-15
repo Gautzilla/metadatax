@@ -8,7 +8,6 @@ import metadatax.utils.custom_fields.datetime
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("acquisition", "0004_project_related_bibliography"),
     ]

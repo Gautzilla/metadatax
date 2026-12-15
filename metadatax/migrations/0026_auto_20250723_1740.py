@@ -4,161 +4,160 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('metadatax', '0025_migrate_database'),
+        ("metadatax", "0025_migrate_database"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='channelconfiguration',
-            name='deployment',
+            model_name="channelconfiguration",
+            name="deployment",
         ),
         migrations.RemoveField(
-            model_name='channelconfiguration',
-            name='hydrophone',
+            model_name="channelconfiguration",
+            name="hydrophone",
         ),
         migrations.RemoveField(
-            model_name='channelconfiguration',
-            name='recorder',
+            model_name="channelconfiguration",
+            name="recorder",
         ),
         migrations.RemoveField(
-            model_name='channelconfiguration',
-            name='recording_format',
+            model_name="channelconfiguration",
+            name="recording_format",
         ),
         migrations.RemoveField(
-            model_name='deployment',
-            name='campaign',
+            model_name="deployment",
+            name="campaign",
         ),
         migrations.RemoveField(
-            model_name='deployment',
-            name='platform',
+            model_name="deployment",
+            name="platform",
         ),
         migrations.RemoveField(
-            model_name='deployment',
-            name='project',
+            model_name="deployment",
+            name="project",
         ),
         migrations.RemoveField(
-            model_name='deployment',
-            name='provider',
+            model_name="deployment",
+            name="provider",
         ),
         migrations.RemoveField(
-            model_name='deployment',
-            name='site',
+            model_name="deployment",
+            name="site",
         ),
         migrations.AlterUniqueTogether(
-            name='file',
+            name="file",
             unique_together=None,
         ),
         migrations.RemoveField(
-            model_name='file',
-            name='channel_configuration',
+            model_name="file",
+            name="channel_configuration",
         ),
         migrations.RemoveField(
-            model_name='file',
-            name='format',
+            model_name="file",
+            name="format",
         ),
         migrations.AlterUniqueTogether(
-            name='hydrophone',
+            name="hydrophone",
             unique_together=None,
         ),
         migrations.RemoveField(
-            model_name='hydrophone',
-            name='model',
+            model_name="hydrophone",
+            name="model",
         ),
         migrations.AlterUniqueTogether(
-            name='hydrophonemodel',
+            name="hydrophonemodel",
             unique_together=None,
         ),
         migrations.RemoveField(
-            model_name='hydrophonemodel',
-            name='provider',
+            model_name="hydrophonemodel",
+            name="provider",
         ),
         migrations.RemoveField(
-            model_name='mobileplatform',
-            name='deployment',
+            model_name="mobileplatform",
+            name="deployment",
         ),
         migrations.RemoveField(
-            model_name='platform',
-            name='type',
+            model_name="platform",
+            name="type",
         ),
         migrations.RemoveField(
-            model_name='project',
-            name='project_type',
+            model_name="project",
+            name="project_type",
         ),
         migrations.RemoveField(
-            model_name='project',
-            name='responsible_parties',
+            model_name="project",
+            name="responsible_parties",
         ),
         migrations.AlterUniqueTogether(
-            name='recorder',
+            name="recorder",
             unique_together=None,
         ),
         migrations.RemoveField(
-            model_name='recorder',
-            name='model',
+            model_name="recorder",
+            name="model",
         ),
         migrations.AlterUniqueTogether(
-            name='recordermodel',
+            name="recordermodel",
             unique_together=None,
         ),
         migrations.RemoveField(
-            model_name='recordermodel',
-            name='provider',
+            model_name="recordermodel",
+            name="provider",
         ),
         migrations.RemoveField(
-            model_name='site',
-            name='project',
+            model_name="site",
+            name="project",
         ),
         migrations.DeleteModel(
-            name='Campaign',
+            name="Campaign",
         ),
         migrations.DeleteModel(
-            name='ChannelConfiguration',
+            name="ChannelConfiguration",
         ),
         migrations.DeleteModel(
-            name='Deployment',
+            name="Deployment",
         ),
         migrations.DeleteModel(
-            name='EquipmentProvider',
+            name="EquipmentProvider",
         ),
         migrations.DeleteModel(
-            name='File',
+            name="File",
         ),
         migrations.DeleteModel(
-            name='FileFormat',
+            name="FileFormat",
         ),
         migrations.DeleteModel(
-            name='Hydrophone',
+            name="Hydrophone",
         ),
         migrations.DeleteModel(
-            name='HydrophoneModel',
+            name="HydrophoneModel",
         ),
         migrations.DeleteModel(
-            name='Institution',
+            name="Institution",
         ),
         migrations.DeleteModel(
-            name='MobilePlatform',
+            name="MobilePlatform",
         ),
         migrations.DeleteModel(
-            name='Platform',
+            name="Platform",
         ),
         migrations.DeleteModel(
-            name='PlatformType',
+            name="PlatformType",
         ),
         migrations.DeleteModel(
-            name='Project',
+            name="Project",
         ),
         migrations.DeleteModel(
-            name='ProjectType',
+            name="ProjectType",
         ),
         migrations.DeleteModel(
-            name='Recorder',
+            name="Recorder",
         ),
         migrations.DeleteModel(
-            name='RecorderModel',
+            name="RecorderModel",
         ),
         migrations.DeleteModel(
-            name='Site',
+            name="Site",
         ),
     ]

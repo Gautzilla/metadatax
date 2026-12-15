@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("bibliography", "0004_update_bibliography_conference_information_constraint"),
         ("ontology", "0002_link_to_bibliography"),

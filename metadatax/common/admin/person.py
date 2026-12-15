@@ -2,6 +2,7 @@ from django.contrib import admin
 from django_sidekit.admin import ExtendedModelAdmin
 
 from metadatax.common.models import Person
+
 from .inlines import PersonInstitutionRelationInline
 
 
@@ -25,9 +26,7 @@ class PersonAdmin(ExtendedModelAdmin):
         "institutions__name",
         "teams__name",
     ]
-    list_filter = [
-        "institutions"
-    ]
+    list_filter = ["institutions"]
     inlines = [
         PersonInstitutionRelationInline,
     ]
@@ -37,5 +36,9 @@ class PersonAdmin(ExtendedModelAdmin):
         """Display readable information about institutions"""
         return self.list_queryset(
             obj.institution_relations.all(),
-            to_str=lambda rel: f"{rel.institution} ({rel.team.name})" if rel.team else str(rel.institution)
+            to_str=lambda rel: (
+                f"{rel.institution} ({rel.team.name})"
+                if rel.team
+                else str(rel.institution)
+            ),
         )

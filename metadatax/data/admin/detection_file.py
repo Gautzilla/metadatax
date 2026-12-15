@@ -20,29 +20,51 @@ class DetectionFileForm(forms.ModelForm):
         model = DetectionFile
         fields = "__all__"
 
-    def __init__(self, data=None, files=None, auto_id='id_%s', prefix=None, initial=None, error_class=ErrorList,
-                 label_suffix=None, empty_permitted=False, instance: DetectionFile = None, use_required_attribute=None,
-                 renderer=None):
-        super().__init__(data, files, auto_id, prefix, initial, error_class, label_suffix, empty_permitted, instance,
-                         use_required_attribute, renderer)
+    def __init__(
+        self,
+        data=None,
+        files=None,
+        auto_id="id_%s",
+        prefix=None,
+        initial=None,
+        error_class=ErrorList,
+        label_suffix=None,
+        empty_permitted=False,
+        instance: DetectionFile = None,
+        use_required_attribute=None,
+        renderer=None,
+    ):
+        super().__init__(
+            data,
+            files,
+            auto_id,
+            prefix,
+            initial,
+            error_class,
+            label_suffix,
+            empty_permitted,
+            instance,
+            use_required_attribute,
+            renderer,
+        )
         if instance is None:
             return
 
-        self.fields['start'].initial = instance.detection_properties.start
-        self.fields['end'].initial = instance.detection_properties.end
+        self.fields["start"].initial = instance.detection_properties.start
+        self.fields["end"].initial = instance.detection_properties.end
 
     def save(self, commit=True):
         super().save(commit)
 
         if self.instance.detection_properties is None:
             self.instance.detection_properties = DetectionProperties.objects.create(
-                start=self.cleaned_data['start'],
-                end=self.cleaned_data['end'],
+                start=self.cleaned_data["start"],
+                end=self.cleaned_data["end"],
             )
             self.instance.save()
         else:
-            self.instance.detection_properties.start = self.cleaned_data['start']
-            self.instance.detection_properties.end = self.cleaned_data['end']
+            self.instance.detection_properties.start = self.cleaned_data["start"]
+            self.instance.detection_properties.end = self.cleaned_data["end"]
             self.instance.detection_properties.save()
 
         return self.instance

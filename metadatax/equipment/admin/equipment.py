@@ -7,8 +7,14 @@ from django_admin_multiple_choice_list_filter.list_filters import (
 from django_sidekit.admin import ExtendedModelAdmin
 
 from metadatax.equipment.forms.equipment import EquipmentForm
-from metadatax.equipment.models import Equipment, StorageSpecification, RecorderSpecification, HydrophoneSpecification, \
-    AcousticDetectorSpecification, EquipmentModelSpecification
+from metadatax.equipment.models import (
+    AcousticDetectorSpecification,
+    Equipment,
+    EquipmentModelSpecification,
+    HydrophoneSpecification,
+    RecorderSpecification,
+    StorageSpecification,
+)
 from metadatax.equipment.serializers import EquipmentSerializer
 
 
@@ -31,8 +37,7 @@ class EquipmentTypeFilter(MultipleChoiceListFilter):
         for model in self.value_as_list():
             filters = filters & Exists(
                 EquipmentModelSpecification.objects.filter(
-                    model_id=OuterRef('model_id'),
-                    specification_type__model=model
+                    model_id=OuterRef("model_id"), specification_type__model=model
                 )
             )
         return queryset.filter(filters)
@@ -40,7 +45,9 @@ class EquipmentTypeFilter(MultipleChoiceListFilter):
 
 @admin.register(Equipment)
 class EquipmentAdmin(ExtendedModelAdmin):
-    actions = ["export", ]
+    actions = [
+        "export",
+    ]
     serializer = EquipmentSerializer
     form = EquipmentForm
     list_display = [
@@ -66,14 +73,17 @@ class EquipmentAdmin(ExtendedModelAdmin):
 
     fieldsets = [
         (
-            None, {"fields": [
-            "model",
-            "serial_number",
-            "owner",
-            "purchase_date",
-            "name",
-            "sensitivity",
-        ]}
+            None,
+            {
+                "fields": [
+                    "model",
+                    "serial_number",
+                    "owner",
+                    "purchase_date",
+                    "name",
+                    "sensitivity",
+                ]
+            },
         )
     ]
 

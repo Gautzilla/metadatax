@@ -1,7 +1,7 @@
 from graphene import ObjectType
 
-from .deployment import DeploymentMutation
 from .channel_configuration import ChannelConfigurationMutation
+from .deployment import DeploymentMutation
 from .recorder_specification import ChannelConfigurationRecorderSpecificationMutation
 from .short_acquisition import ImportShortAcquisition
 
@@ -18,6 +18,8 @@ class AcquisitionMutation(ObjectType):
 
     # Channel Configuration
     channel_configuration = ChannelConfigurationMutation.Field()
-    channel_configuration_recorder_specification = ChannelConfigurationRecorderSpecificationMutation.Field()
+    channel_configuration_recorder_specification = (
+        ChannelConfigurationRecorderSpecificationMutation.Field()
+    )
 
     import_short_acquisition = ImportShortAcquisition.Field()

@@ -5,12 +5,12 @@ from django.db import migrations
 
 class Migration(migrations.Migration):
     dependencies = [
-        ('acquisition', '0014_channelconfiguration_status_to_islost'),
+        ("acquisition", "0014_channelconfiguration_status_to_islost"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='channelconfiguration',
-            name='status',
+            model_name="channelconfiguration",
+            name="status",
         ),
     ]

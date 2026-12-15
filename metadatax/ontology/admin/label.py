@@ -9,7 +9,9 @@ from metadatax.ontology.serializers import LabelSerializer
 
 @admin.register(Label)
 class LabelAdmin(ExtendedModelAdmin, DynamicArrayMixin):
-    actions = ["export", ]
+    actions = [
+        "export",
+    ]
     depth = 1
     serializer = LabelSerializer
 

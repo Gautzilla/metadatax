@@ -2,7 +2,8 @@ from django.core.validators import MinValueValidator
 from django.db import models
 
 from metadatax.bibliography.models import Bibliography
-from .__enums__ import SignalShape, SignalPlurality, LabelDisplay
+
+from .__enums__ import LabelDisplay, SignalPlurality, SignalShape
 from .sound import Sound
 from .source import Source
 
@@ -12,8 +13,14 @@ class Label(models.Model):
 
     class Meta:
         db_table = "mx_ontology_label"
-        unique_together = ("source", "sound",)
-        ordering = ("source", "sound",)
+        unique_together = (
+            "source",
+            "sound",
+        )
+        ordering = (
+            "source",
+            "sound",
+        )
 
     def __str__(self):
         if not self.sound:

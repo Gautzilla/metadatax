@@ -3,6 +3,7 @@ from rest_framework import serializers
 
 from metadatax.common.serializers import InstitutionSerializer
 from metadatax.equipment.models import EquipmentModel, EquipmentModelSpecification
+
 from .specifications import (
     AcousticDetectorSpecificationSerializer,
     HydrophoneSpecificationSerializer,
@@ -13,11 +14,13 @@ from .specifications import (
 
 class EquipmentModelSpecificationSerializer(serializers.ModelSerializer):
     specification = serializers.SerializerMethodField()
-    specification_type = serializers.SlugRelatedField('model', queryset=ContentType.objects.all())
+    specification_type = serializers.SlugRelatedField(
+        "model", queryset=ContentType.objects.all()
+    )
 
     class Meta:
         model = EquipmentModelSpecification
-        exclude = ('model', 'specification_id')
+        exclude = ("model", "specification_id")
 
     def get_specification(self, obj: EquipmentModelSpecification):
         """
@@ -28,10 +31,10 @@ class EquipmentModelSpecificationSerializer(serializers.ModelSerializer):
 
         # Map content types to their serializers
         serializer_map = {
-            'acousticdetectorspecification': AcousticDetectorSpecificationSerializer,
-            'hydrophonespecification': HydrophoneSpecificationSerializer,
-            'recorderspecification': RecorderSpecificationSerializer,
-            'storagespecification': StorageSpecificationSerializer,
+            "acousticdetectorspecification": AcousticDetectorSpecificationSerializer,
+            "hydrophonespecification": HydrophoneSpecificationSerializer,
+            "recorderspecification": RecorderSpecificationSerializer,
+            "storagespecification": StorageSpecificationSerializer,
         }
 
         model_name = obj.specification_type.model
@@ -41,7 +44,7 @@ class EquipmentModelSpecificationSerializer(serializers.ModelSerializer):
             return serializer_class(obj.specification).data
 
         # Fallback: return basic representation
-        return {'id': obj.specification_id}
+        return {"id": obj.specification_id}
 
 
 class EquipmentModelSerializer(serializers.ModelSerializer):

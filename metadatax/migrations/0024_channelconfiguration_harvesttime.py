@@ -16,7 +16,7 @@ class Migration(migrations.Migration):
             name="harvest_ending_date",
             field=models.DateTimeField(
                 blank=True,
-                default=datetime.datetime(2020, 1, 1, 12, 0, tzinfo=datetime.timezone.utc),
+                default=datetime.datetime(2020, 1, 1, 12, 0, tzinfo=datetime.UTC),
                 help_text="Harvest stop date at which the channel configuration finished to record in (in UTC).",
                 null=True,
                 verbose_name="Harvest stop date (UTC)",
@@ -27,7 +27,7 @@ class Migration(migrations.Migration):
             name="harvest_starting_date",
             field=models.DateTimeField(
                 blank=True,
-                default=datetime.datetime(2020, 1, 1, 12, 0, tzinfo=datetime.timezone.utc),
+                default=datetime.datetime(2020, 1, 1, 12, 0, tzinfo=datetime.UTC),
                 help_text="Harvest start date at which the channel configuration was idle to record (in UTC).",
                 null=True,
                 verbose_name="Harvest start date (UTC)",

@@ -27,33 +27,37 @@ class AcousticDetectorSpecification(models.Model):
     def __eq__(self, other: "AcousticDetectorSpecification") -> bool:
         # Check detected_labels
         self_labels_not_in_other = self.detected_labels.filter(
-            ~Q(id__in=other.detected_labels.values_list("id", flat=True)))
+            ~Q(id__in=other.detected_labels.values_list("id", flat=True))
+        )
         if self_labels_not_in_other.exists():
             return False
         other_labels_not_in_self = other.detected_labels.filter(
-            ~Q(id__in=self.detected_labels.values_list("id", flat=True)))
+            ~Q(id__in=self.detected_labels.values_list("id", flat=True))
+        )
         if other_labels_not_in_self.exists():
             return False
 
-        return (self.min_frequency == other.min_frequency and
-                self.max_frequency == other.max_frequency and
-                self.algorithm_name == other.algorithm_name)
+        return (
+            self.min_frequency == other.min_frequency
+            and self.max_frequency == other.max_frequency
+            and self.algorithm_name == other.algorithm_name
+        )
 
     detected_labels = models.ManyToManyField(Label, related_name="acoustic_detectors")
 
     min_frequency = models.IntegerField(
         blank=True,
         null=True,
-        help_text='Minimum frequency of the detections (in Hertz).',
+        help_text="Minimum frequency of the detections (in Hertz).",
     )
     max_frequency = models.IntegerField(
         blank=True,
         null=True,
-        help_text='Maximum frequency of the detections (in Hertz).',
+        help_text="Maximum frequency of the detections (in Hertz).",
     )
     algorithm_name = models.CharField(
         max_length=100,
         blank=True,
         null=True,
-        help_text='Name of the algorithm used by the detector.',
+        help_text="Name of the algorithm used by the detector.",
     )

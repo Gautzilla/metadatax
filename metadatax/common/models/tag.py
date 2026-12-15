@@ -5,7 +5,7 @@ class Tag(models.Model):
     """Tag"""
 
     class Meta:
-        db_table = 'mx_common_tag'
+        db_table = "mx_common_tag"
 
     def __str__(self):
         return self.name

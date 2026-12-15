@@ -1,5 +1,5 @@
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
-from django.forms import EmailField, BooleanField, CharField, EmailInput, PasswordInput
+from django.contrib.auth.forms import UserCreationForm
+from django.forms import BooleanField, CharField, EmailField, EmailInput
 
 from .models import User
 

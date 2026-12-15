@@ -9,7 +9,7 @@ class TaggedItem(models.Model):
     class Meta:
         db_table = "mx_common_taggeditem"
         ordering = ("tag",)
-        unique_together = ('tag', 'item_type', 'item_id')
+        unique_together = ("tag", "item_type", "item_id")
 
     def __str__(self):
         return f"{self.tag}: {self.item}"

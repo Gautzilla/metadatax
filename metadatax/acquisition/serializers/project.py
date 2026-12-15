@@ -1,9 +1,10 @@
 from django_sidekit.serializers.fields import EnumField
 from rest_framework import serializers
 
-from metadatax.acquisition.models import Project, Financing
+from metadatax.acquisition.models import Financing, Project
 from metadatax.common.models import Accessibility
 from metadatax.common.serializers import ContactRoleSerializer
+
 from .campaign import CampaignSerializer
 from .deployment import DeploymentExportSerializer
 from .project_type import ProjectTypeSerializer

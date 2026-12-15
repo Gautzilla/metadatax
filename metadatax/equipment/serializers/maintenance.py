@@ -1,7 +1,8 @@
 from rest_framework import serializers
 
-from metadatax.common.serializers import PersonSerializer, InstitutionSerializer
+from metadatax.common.serializers import InstitutionSerializer, PersonSerializer
 from metadatax.equipment.models import Maintenance
+
 from .maintenance_type import MaintenanceTypeSerializer
 
 

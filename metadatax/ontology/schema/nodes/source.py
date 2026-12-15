@@ -1,8 +1,9 @@
-from django_sidekit.schema.types import ExtendedNode
 import graphene
 import graphene_django_optimizer
+from django_sidekit.schema.types import ExtendedNode
 
-from metadatax.ontology.models import Source, LabelDisplay
+from metadatax.ontology.models import LabelDisplay, Source
+
 from ..enums import LabelDisplayEnum
 
 
@@ -20,10 +21,7 @@ class SourceNode(ExtendedNode):
             "taxon": ["exact", "icontains"],
         }
 
-    display = graphene.String(
-        required=True,
-        display=graphene.NonNull(LabelDisplayEnum)
-    )
+    display = graphene.String(required=True, display=graphene.NonNull(LabelDisplayEnum))
 
     @graphene_django_optimizer.resolver_hints()
     def resolve_display(self: Source, info, display: LabelDisplay) -> str:

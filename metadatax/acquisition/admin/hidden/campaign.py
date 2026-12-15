@@ -1,5 +1,4 @@
 from django.contrib import admin
-
 from django_sidekit.admin import ExtendedModelAdmin
 
 from metadatax.acquisition.models import Campaign

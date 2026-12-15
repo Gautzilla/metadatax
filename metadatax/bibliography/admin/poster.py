@@ -2,6 +2,7 @@ from django.contrib import admin
 from django_sidekit.admin import ExtendedModelAdmin
 
 from metadatax.bibliography.models import Article, BibliographyType, Poster
+
 from .__form__ import BibliographyForm
 from .inlines import AuthorInline
 
@@ -38,7 +39,7 @@ class PosterAdmin(ExtendedModelAdmin):
                     "conference_location",
                     "conference_abstract_book_url",
                     "doi",
-                    "tags"
+                    "tags",
                 ]
             },
         ),
@@ -53,14 +54,14 @@ class PosterAdmin(ExtendedModelAdmin):
         ),
     ]
 
-    @admin.display(description='Tags')
+    @admin.display(description="Tags")
     def show_tags(self, obj: Article):
         return self.list_queryset(obj.tags)
 
     def get_form(self, request, obj=None, change=False, **kwargs):
         form = super().get_form(request, obj, change, **kwargs)
-        form.base_fields['conference_name'].required = True
-        form.base_fields['conference_location'].required = True
+        form.base_fields["conference_name"].required = True
+        form.base_fields["conference_location"].required = True
         return form
 
     def save_model(self, request, obj: Article, form, change):
