@@ -8,7 +8,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.forms import MultiWidget, NumberInput, Select
 from django.utils.translation import gettext_lazy as _
-from django_extension.schema.types import ExtendedEnumType
+from django_sidekit.schema.types import ExtendedEnumType
 
 
 class ByteUnit(models.TextChoices):
@@ -326,5 +326,3 @@ class ByteWidget(MultiWidget):
 
     def value_from_datadict(self, data, files, name):
         return super().value_from_datadict(data, files, name) or data
-
-
